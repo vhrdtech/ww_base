@@ -65,6 +65,7 @@ serde = { workspace = true, optional = true }
 shrink_wrap.workspace = true
 
 [dev-dependencies]
+book_outputs.workspace = true
 proptest.workspace = true
 
 [lints]

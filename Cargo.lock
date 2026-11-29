@@ -627,6 +627,7 @@ dependencies = [
 name = "ww_date_time"
 version = "0.1.0"
 dependencies = [
+ "book_outputs",
  "chrono",
  "defmt",
  "exact_units",
@@ -665,6 +666,7 @@ dependencies = [
 name = "ww_numeric"
 version = "0.3.0"
 dependencies = [
+ "book_outputs",
  "defmt",
  "proptest",
  "serde",
@@ -687,6 +689,7 @@ dependencies = [
 name = "ww_version"
 version = "0.2.0"
 dependencies = [
+ "book_outputs",
  "defmt",
  "hex",
  "hex-literal",

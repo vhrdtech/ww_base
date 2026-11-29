@@ -1,0 +1,5 @@
+"2.3": not a wire version: no `w` in front: a wire version is written `w2.3` (line 2, revision 3), so it can't be mixed up with a crate version; a crate version is Cargo's and not a wire version
+"w2.3.0": not a wire version: three numbers are a crate version: a wire version has a line and a revision, `w2.3`
+"0.2.0": not a wire version: no `w` in front: a wire version is written `w2.3` (line 2, revision 3), so it can't be mixed up with a crate version; a crate version is Cargo's and not a wire version
+"W2.3": not a wire version: the prefix is a lower-case `w`: `w2.3`
+"": not a wire version: empty

@@ -25,6 +25,7 @@ exact_units = { workspace = true, features = ["shrink_wrap", "time", "counting"]
 shrink_wrap.workspace = true
 
 [dev-dependencies]
+book_outputs.workspace = true
 hex-literal.workspace = true
 
 [lints]

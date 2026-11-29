@@ -16,6 +16,8 @@ Each crate keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file 
 - ww_global: `ww_log::LogText` takes id 2^30 instead of a short one (API-20).
 - ww_global: `LastReset`, `UserInfo`, `Counters` and `Inventory` move from 1-byte ids to 144-147 (API-20).
 - docs: the ww_si, exact_units, points and ww_error pages split by level into 9 Basic and 16 Advanced pages, with compiled examples and golden outputs (DOC-19).
+- docs: the units chapter of the Advanced level rewritten on compiled examples, with new pages on origins, references, transfer curves, time unwrapping, integers, date-time sizes and version bytes (DOC-20).
+- docs: stale byte counts fixed: `Dim` of `Volt` is 20 bytes, a `Magnitude` of a degree 15, a pound 18 (DOC-20).
 
 ### 🐛 Fixes
 
