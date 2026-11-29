@@ -21,6 +21,7 @@ Each crate keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file 
 
 ### 🐛 Fixes
 
+- docs: the version and timed pages link the new places of two WireWeaver book pages (DOC-20).
 - ww_error: the crate doc example builds again (STD-16).
 - ww_global: a ledger id above `u32::MAX` fails the build instead of wrapping (API-20).
 

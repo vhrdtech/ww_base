@@ -8,7 +8,7 @@ A version is sent often, so it is small. This page shows the bytes, and how gene
 
 ## The bytes
 
-`Version` packs `major`, `minor` and `patch` as `UNib32`: one nibble each below 8. The two `Option` presence flags for `pre` and `build` move next to them with [`#[flag]`](../serdes/showcase.md#relocating-presence-flags-with-flag).
+`Version` packs `major`, `minor` and `patch` as `UNib32`: one nibble each below 8. The two `Option` presence flags for `pre` and `build` move next to them with [`#[flag]`](../serdes/showcase_flags.md#moving-a-flag-next-to-other-small-fields).
 
 --8<-- "docs/generated/ww_version/bytes.md"
 

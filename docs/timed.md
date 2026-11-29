@@ -32,7 +32,7 @@ The origin decides the text of the time: `1 s since boot`. `Debug` adds the unit
 
 ## What you can rely on
 
-`Timed` is laid out as a struct of `t` and then `value`, with no room for more fields. It has the same bytes as a struct of those two fields declared with `final_structure`, so the layout can never change. Because `ww_si` defines `Timed`, a device leaves its definition out of its introspection data. [Generic types in an API](../types.md#generic-types-in-an-api) explains why.
+`Timed` is laid out as a struct of `t` and then `value`, with no room for more fields. It has the same bytes as a struct of those two fields declared with `final_structure`, so the layout can never change. Because `ww_si` defines `Timed`, a device leaves its definition out of its introspection data. [Generic types in an API](../advanced/generic_types.md#generic-types-in-an-api) explains why.
 
 In a `Series`, `t` is a column like any other. 32 `Timed<Volt>` samples at a 40 µs clock take 21 bytes together. [Series](../serdes/series.md) shows how.
 
