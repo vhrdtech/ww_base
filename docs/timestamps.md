@@ -42,7 +42,7 @@ The unwrapper finds the full time, 5000.000123 s, because it lies closest to the
 
 This works while two consecutive timestamps are less than half a wrap period apart. After a longer pause, anchor again with `anchor(now)`. Use one `Unwrapper` per stream. A 64-bit timestamp and a signed one pass through unchanged. The anchor and the timestamps can use different prefixes, and the timestamps can change prefix and storage from one item to the next.
 
-Without a full reading of the clock, `Unwrapper::default()` takes the first timestamp as it is, which is the earliest time it can be, and counts on from there. `restart()` starts over, for a device whose clock restarted. This is what `wire_weaver_client` does for every time a device sends, as [Timestamps](../api/stream_reliability.md#timestamps) explains.
+Without a full reading of the clock, `Unwrapper::default()` takes the first timestamp as it is, which is the earliest time it can be, and counts on from there. `restart()` starts over, for a device whose clock restarted. This is what `wire_weaver_client` does for every time a device sends, as [Timestamps](../nomicon/stream_timestamps.md) explains.
 
 ## Where to go next
 

@@ -20,7 +20,7 @@ So `0.1.2` with no pre-release or build metadata is 2 bytes. A fully populated v
 
 `ww_client_server`'s `Request` and `Event` use a `CompactVersion` to address a global trait by id. That costs 2 extra bytes when every number is 7 or less.
 
-They fall back to a `FullVersion` only to call into an arbitrary crates.io trait by name. See [`ww_client_server`](ww_client_server.md).
+They fall back to a `FullVersion` only to call into an arbitrary crates.io trait by name. See [`ww_client_server`](../nomicon/wire_request.md).
 
 ## Reading the current crate's version
 
@@ -35,4 +35,4 @@ Two macros do it from the calling crate's `Cargo.toml` at compile time:
 
 `#[ww_trait]` and `#[ww_api_root]` use exactly these to emit `<TRAIT>_FULL_GID: FullVersion` and `<TRAIT>_COMPACT_GID: Option<CompactVersion>` next to every API trait.
 
-`compact_version!` looks the trait up by crate and trait name in the `ww_global` registry. It returns `None` when the registry has no id, and `compact_version!()` gives the crate's own id. See [addressing](../api/addressing.md).
+`compact_version!` looks the trait up by crate and trait name in the `ww_global` registry. It returns `None` when the registry has no id, and `compact_version!()` gives the crate's own id. See [addressing](../nomicon/addressing_paths.md).

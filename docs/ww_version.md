@@ -4,7 +4,7 @@ level: advanced
 
 # ww_version
 
-`ww_version` is SemVer for `no_std` targets. A nibble-packed `Version` and `FullVersion` compile into every `#[ww_trait]` and `#[ww_api_root]` to identify an API's crate and version on the wire. `CompactVersion` identifies it more cheaply once it has a [global type id](../api/addressing.md).
+`ww_version` is SemVer for `no_std` targets. A nibble-packed `Version` and `FullVersion` compile into every `#[ww_trait]` and `#[ww_api_root]` to identify an API's crate and version on the wire. `CompactVersion` identifies it more cheaply once it has a [global type id](../nomicon/addressing_paths.md).
 
 The crate is `no_std` by default and depends only on `shrink_wrap`. The `ww_global` ledger assigns the ids and depends on `ww_version` for their type.
 
@@ -30,7 +30,7 @@ All are `final_structure`. `pre` takes part in compatibility checks and `build` 
 
 ## Hashes of an API
 
-`ApiHashPair` lets a client detect any change to the API, not only the ones that bumped the version. It can still drop doc strings to save flash, and fall back to a cached full `ApiBundle` for compatibility checks. See [`ww_self`](ww_self.md).
+`ApiHashPair` lets a client detect any change to the API, not only the ones that bumped the version. It can still drop doc strings to save flash, and fall back to a cached full `ApiBundle` for compatibility checks. See [`ww_self`](../nomicon/model_bundle.md).
 
 ## Compatibility checks
 
