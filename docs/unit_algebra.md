@@ -50,7 +50,7 @@ The `checked_` methods give `None` when the result doesn't fit. All of them give
 --8<-- "ww_si/tests/book_depth_quantity.rs:exact"
 ```
 
-A [[batched]] stream's generated `<name>_push_many` stamps a block of samples the same way, on the [time point](time_points.md#which-time-point) of its [[Timed]] items.
+A batched stream's generated `<name>_push_many` stamps a block of samples the same way, on the [time point](time_points.md#which-time-point) of its [[Timed]] items.
 
 ## Gains, resistances and other quantities
 

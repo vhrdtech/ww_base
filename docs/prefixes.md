@@ -34,4 +34,4 @@ The most used prefixes (`Unit`, `Milli`, `Micro`, `Nano`, `Pico`, `Kilo`, `Mega`
 
 ## Kinds from a newer version
 
-A newer version may add kinds of scale. Each one is a tag only, with its numbers packed into the tag. An older reader gets it as `Prefix::Unknown(tag)`, a catch-all [[variant]] for future [[discriminant|discriminants]]. It skips the value and reads the rest of the message. Nothing converts, adds or compares such a value except with one of the same scale, and `{}` shows `·<scale N>`. See [the derive reference](../serdes/derive_reference.md#no_future_version-future_version-name-enums-only).
+A newer version may add kinds of scale. Each one is a tag only, with its numbers packed into the tag. An older reader gets it as `Prefix::Unknown(tag)`, a catch-all variant for future [[discriminant|discriminants]]. It skips the value and reads the rest of the message. Nothing converts, adds or compares such a value except with one of the same scale, and `{}` shows `·<scale N>`. See [the derive reference](../serdes/derive_reference.md#no_future_version-future_version-name-enums-only).
