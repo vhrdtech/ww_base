@@ -22,7 +22,7 @@ Pick the one that holds the longest silence between two items of a stream, at th
 
 A device that keeps a known time scale sends it the same way: `UnixMicros<u64>` for one that keeps UTC. A device whose resolution changes at run time picks one `Tm` fine and wide enough for all of it. A fixed `u32` column in a `Series` costs less than a per-item prefix and number tag did.
 
-A batched stream picks its `Tm` with [`batched(time = ..)`](../api/batching.md).
+A batched stream picks its `Tm` with [`batched(time = ..)`](../advanced/batched_streams.md).
 
 ## Steps on the device
 
