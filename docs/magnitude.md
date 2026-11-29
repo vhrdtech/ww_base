@@ -4,21 +4,16 @@ level: advanced
 
 # Exact magnitudes on the wire
 
-Every scale in [`exact_units`](https://exact.vhrd.tech/) is a `Magnitude`: one canonical, exact factor, a product of
-powers of 10, 2, π, ln 2 and ln 10 and other primes. Two scales compare equal however they are written, and a
-conversion between them is worked out exactly at compile time. For the form, what it is and isn't, and how a
-conversion is chosen at compile time, see the book's [Exact magnitudes](https://exact.vhrd.tech/nomicon/magnitude/)
-and [Conversions at compile time](https://exact.vhrd.tech/nomicon/compile_time/).
+Every scale in [`exact_units`](https://exact.vhrd.tech/) is a [[magnitude]]: one canonical, exact factor, a product of powers of 10, 2, π, ln 2, ln 10 and other primes. Two scales compare equal however they are written. A conversion between them is worked out exactly when the program compiles. The `exact_units` book covers [Exact magnitudes](https://exact.vhrd.tech/nomicon/magnitude/) and [Conversions at compile time](https://exact.vhrd.tech/nomicon/compile_time/).
+
+## In memory
+
+A `Magnitude` is plain `const` data without lifetimes, 104 bytes, so firmware can hold a `&'static Magnitude`. A `Fixed` uses it only when it compiles: a `Fixed` field costs what the plain number costs. A `Quantity`'s run-time prefix works out its magnitude when asked, through `Prefix::magnitude`, and never stores one.
 
 ## On the wire
 
-A `Magnitude` is plain `const` data without lifetimes, 104 bytes, so a firmware can hold a `&'static Magnitude`.
-`Fixed` only uses it at compile time: a `Fixed` field costs what the plain number costs. `ww_si::Quantity`'s
-run-time `Prefix` computes its magnitude when asked (`Prefix::magnitude()`), never storing one.
+The type is self-describing: its bytes end by themselves, so a magnitude can be a field anywhere, such as the scale of a unit definition. Every exponent is written as twice its value in an `i8`, and primes in `UNib32`. First comes the power of 10, then the rest behind an option bit, its π, ln 2 and ln 10 behind one more, and one bit per empty prime slot.
 
-On the wire (`self_describing`: the bytes end by themselves, so a magnitude can be a field anywhere, as the scale
-of a `UnitDef` in an `SIExpr`) every exponent is twice the exponent as an `i8`, the primes `UNib32`: `pow10`, then
-the rest behind one option bit, its π / ln2 / ln10 behind one more, one bit per empty prime slot. A decimal prefix is
-2 bytes (Milli `fa 00`), `Kibi` 5 (`00 80 14 00 00`), a degree 11, 1/65535 13, the pound 16. A magnitude that isn't
-canonical (a 2 among the primes, a prime that isn't one, an empty rest written out) is refused on decode. The cases
-are `stdlib.si.magnitude.*` in the [conformance corpus](../serdes/conformance.md).
+--8<-- "docs/generated/ww_si/magnitudes.md"
+
+The pound takes 18 bytes. A magnitude that isn't canonical is refused on decode: a 2 among the primes, a number that isn't prime, or an empty rest written out. The [conformance corpus](../serdes/conformance.md) holds the `stdlib.si.magnitude.*` cases.

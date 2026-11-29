@@ -125,12 +125,14 @@ use ww_numeric::NumericValue;
     series(cells),
     validate = Self::validate
 )]
+// --8<-- [start:quantity_struct]
 pub struct Quantity<U: Unit, B: QuantityBounds = Unbounded> {
     pub prefix: Prefix,
     pub value: NumericValue,
     _unit: PhantomData<U>,
     _bounds: PhantomData<B>,
 }
+// --8<-- [end:quantity_struct]
 
 /// Time in seconds with a prefix (s, ms, µs, ns), and a device timestamp, see below.
 ///
