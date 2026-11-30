@@ -35,7 +35,7 @@ Both assertions run when the crate's tests run, so the bytes on this page are th
 
 ## Where the types live
 
-The units, the `Fixed` type and the [[markers]] such as `Second` and `Kelvin` live in the `exact_units` crate. It does not depend on WireWeaver, and its [[wire format]] is an optional feature. The `ww_si` crate builds on it and re-exports everything, so `ww_si::Fixed` and `exact_units::Fixed` are the same type. An API that already depends on `ww_si` writes `ww_si::Fixed`.
+The units, the `Fixed` type and the [[markers|marker type]] such as `Second` and `Kelvin` live in the `exact_units` crate. It does not depend on WireWeaver, and its [[wire format]] is an optional feature. The `ww_si` crate builds on it and re-exports everything, so `ww_si::Fixed` and `exact_units::Fixed` are the same type. An API that already depends on `ww_si` writes `ww_si::Fixed`.
 
 `ww_si` adds what needs a run-time value: [`Quantity`], `AnyQuantity`, [`Timed`] and the timestamp tools. Its cargo features choose which unit groups and number types a firmware compiles, as [Features of ww_si](ww_si_features.md) explains. No feature changes the bytes on the wire.
 
