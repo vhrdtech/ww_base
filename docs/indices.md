@@ -4,7 +4,7 @@ level: advanced
 
 # Indices and sequence numbers on the wire
 
-A position in a table or a wrapping counter has the same algebra as a [point](points.md). The table's start is the [[origin]], and the amounts are counts of the same thing.
+A position in a table or a wrapping frame counter has the same algebra as a [point](points.md). The table's start is the [[origin]], and the amounts are counts of the same thing.
 
 | Type                | Counts                                              |
 |---------------------|-----------------------------------------------------|
