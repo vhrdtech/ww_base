@@ -4,9 +4,9 @@ level: basic
 
 # Common errors
 
-Some failures can happen on any device: a feature the device does not have, a [[resource]] that another function holds, a supply that is off, a call that took too long. WireWeaver gives these failures one shared list, `CommonError`, so they look the same in every API. Generic host code handles them without knowing your crate, and tools show them without knowing it either.
+Some failures can happen on any device. A feature may be missing, another function may hold a [[resource]], a supply may be off, or a call may take too long. WireWeaver gives these failures one shared list, `CommonError`, so they look the same in every API. Generic host code handles them without knowing your crate, and tools show them without knowing it either.
 
-A common error is not part of your API's own error enum. A [[handler]] returns it beside the API's own error, and the protocol carries it separately. This page shows the shared list and its messages. [Common errors in an API](ww_error_in_an_api.md) shows how a handler returns them and how a host handles them.
+A [[common error]] is not part of your API's own error enum. A [[handler]] returns it beside the API's own error, and the protocol carries it separately. This page shows the shared list and its messages. [Common errors in an API](ww_error_in_an_api.md) shows how a handler returns them and how a host handles them.
 
 --8<-- "docs/assets/error_paths.svg"
 
@@ -30,7 +30,7 @@ A common error is not part of your API's own error enum. A [[handler]] returns i
 
 The strings are bounded: `reason` holds at most 64 bytes, `by` 32 and `rail` 16. They may also be empty. A device that wants to save flash sends an empty string, and the message leaves that part out.
 
-`Unsupported` is not the framework's `Unimplemented`. `Unimplemented` means that the device has no implementation at all, for example a handler that returns it or an item left out, and it stays a framework error.
+`Unsupported` is not the framework's `Unimplemented`. `Unimplemented` means that the device has no implementation at all, for example a handler that returns it or an item left out. It stays a framework error.
 
 ## Messages
 

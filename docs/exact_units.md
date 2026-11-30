@@ -23,7 +23,7 @@ An [[API crate]] names each `Fixed` it uses once, as a type alias, and uses the 
 --8<-- "ww_si/tests/book_units.rs:fixed_types"
 ```
 
-`Temperature` is a `Point` of a `Fixed`. A point is a reading on a scale that starts somewhere, and [Temperatures and other points](points.md) explains why the thermometer needs one.
+`Temperature` is a `Point` of a `Fixed`. A [[point]] is a reading on a scale that starts somewhere, and [Temperatures and other points](points.md) explains why the thermometer needs one.
 
 A value comes from `try_new`, which checks it, or from `bounded`, which panics on a value outside the [[bounds]] and fails the build in `const` code. `Display` shows the number with its unit, and `Debug` shows the type's meaning too. The lines below come from [`book_units.rs:fixed_values`]:
 

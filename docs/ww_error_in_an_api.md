@@ -74,16 +74,16 @@ E>>` with an error type, `GetResult<T, CommonError<'_>>` and `SetResult<CommonEr
 method answers with `<method>_send_return(out, reply_to, output)`, where `output` is the same `Result`. `ww api
 scaffold` prints the signatures.
 
-On the wire the API's own error is still the `Err` of the method's `Result` in the value; a [[common error]] is an error
-[[event]] of the protocol (`ww_client_server::ErrorKind::Common`) at the item's handler site, the same event for a
-method, a property, a [[stream]] function or a refused [[claim]] at the [[hub]]. The handler's `Ok` costs nothing new: the
+On the wire the API's own error is still the `Err` of the method's `Result` in the value. A [[common error]] is an
+error [[event]] of the protocol (`ww_client_server::ErrorKind::Common`) at the item's handler site. It is the same
+event for a method, a property, a [[stream]] function or a refused [[claim]] at the [[hub]]. The handler's `Ok` costs nothing new: the
 reply is written through the same path as before.
 
 ## Host side
 
-The generated [[client]] answers a [[method]] `-> Result<T, E>` with `Result<T, CallError<E>>`: `CallError::Device(E)` for
-the API's own error, `CallError::Common(CommonErrorOwned)` for a common one, and `common()` on both call error types
-gives the [[common error]] without a match:
+The generated [[client]] answers a [[method]] `-> Result<T, E>` with `Result<T, CallError<E>>`. It returns
+`CallError::Device(E)` for the API's own error and `CallError::Common(CommonErrorOwned)` for a common one. `common()`
+on both call error types gives the [[common error]] without a match:
 
 ```rust
 fn is_retryable<E>(e: &CallError<E>) -> bool {

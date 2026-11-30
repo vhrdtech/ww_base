@@ -24,7 +24,7 @@ A value meets the [[bounds]] in three places, and each one refuses a bad value i
 
 1. **Building a value in your code.** `bounded` takes a value written in the source. A bad value fails the build in `const` code and panics anywhere else. `try_new` takes a value that arrives at run time, from a user or a file, and returns an error.
 2. **Decoding bytes.** A device decodes a [[request]] before it calls your [[handler]]. A value outside the bounds is a decode error, so the handler never runs.
-3. **A tool that knows only the introspection data.** The `ww` tool and the Python module read the bounds from the device's [[introspection]] data and refuse a bad value before they send anything.
+3. **A tool that knows only the introspection data.** The `ww` tool and the Python module read the bounds from the device's [[introspection]] data. They refuse a bad value before they send anything.
 
 [`book_units.rs:refused`] shows the first two:
 

@@ -26,7 +26,13 @@ A constructor named after a [[prefix]] makes a quantity: `milli`, `micro`, `nano
 
 A quantity compares by what it means, not by how it is stored. 1500 mV in a `u16` equals 1.5 V in an `f32`, and the first assertion in the section above checks it. Two integers compare exactly, even when their [[prefixes]] are far apart.
 
-Conversions say what may go wrong. `to_f64` gives the value in the unit itself. `rescaled_exact` changes the prefix only when the result is exact: 3000 mV is exactly 3 V, and 3300 mV is not a whole number of volts, so it gives `None`. `to_in` returns the value in a chosen prefix and number type, and its arguments name what happens to a fraction and to a value that does not fit. [Converting and comparing quantities](conversions.md) lists them all.
+Conversions say what may go wrong:
+
+- `to_f64` gives the value in the unit itself.
+- `rescaled_exact` changes the prefix only when the result is exact. 3000 mV is exactly 3 V, but 3300 mV is not a whole number of volts, so for it `rescaled_exact` gives `None`.
+- `to_in` returns the value in a chosen prefix and number type. Its arguments name what happens to a fraction and to a value that does not fit.
+
+[Converting and comparing quantities](conversions.md) lists them all.
 
 ## The bytes on the wire
 
@@ -47,5 +53,5 @@ A `Fixed` of the same value is one byte shorter, which is the price of a device 
 - [Bounds](bounds.md) limits a quantity to a range, as it limits a `Fixed`.
 - [Converting and comparing quantities](conversions.md) covers rounding, overflow and the integer arithmetic of a small CPU.
 - [Constructors and bytes of a Quantity](quantity_reference.md) lists every constructor and more byte layouts.
-- [Prefixes](prefixes.md) lists every prefix, including the binary and the unnamed ones.
+- [Prefixes](prefixes.md) lists every [[prefix]], including the binary and the unnamed ones.
 - [Unit algebra](unit_algebra.md) multiplies quantities, and the compiler checks the units of the result.

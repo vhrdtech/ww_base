@@ -23,7 +23,7 @@ A `Fixed` fixes everything in the type: the unit, the [[step]], the storage and 
 | `Fixed` | in the type | in the type | the API knows them: a timeout in milliseconds as a `u16`, a gain from 1 to 16 |
 | `Quantity` | in the type | in each value | each device should choose them: an ADC reading in millivolts on one board, in volts as an `f32` on another |
 
-The thermometer's API knows exactly what it needs, so it uses `Fixed` for its sampling rate, its gain and its temperature. A voltmeter that runs on several boards is the case for `Quantity`. When in doubt, take `Fixed`: its value is the smallest on the wire, and a firmware that uses it compiles no more number types than it needs.
+The thermometer's API knows exactly what it needs, so it uses `Fixed` for its sampling rate, its gain and its temperature. A voltmeter that runs on several boards is the case for `Quantity`. When in doubt, take `Fixed`. Its value is the smallest on the wire, and a firmware that uses it compiles no more number types than it needs.
 
 The next sections show the two values as bytes, with the code from [`book_units.rs:kinds`].
 
