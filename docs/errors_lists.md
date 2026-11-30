@@ -4,7 +4,7 @@ level: advanced
 
 # Listing the errors a method returns
 
-This page shows how the standard library's traits list their errors, with real examples. It builds on
+This page shows how the [[standard library]]'s traits list their errors, with real examples. It builds on
 [Errors in depth](../api/errors.md#which-errors-a-method-returns), which explains the model, the [[client]] check and
 the [[evolution checker]].
 
@@ -26,7 +26,7 @@ fn calibrate();
 - `CommonError(Busy, NoPower, Timeout)`: only those three common errors, plus the crate's own `NoSuchChannel`.
 - `CommonError` alone: any common error.
 - A list without a `CommonError` entry says nothing about common errors: `#[errors(WrongAddress, Refused)]` lists
-  the crate's own variants, and any common error passes the client's check.
+  the crate's own variants, and any common error passes the [[client]]'s check.
 - An item without an error type (`fn calibrate();`, a plain [[property]]) lists only common errors; its own names are
   a compile error.
 
@@ -118,4 +118,4 @@ comes from `CommonError`'s `Display`, and its name and doc line come from `Commo
 ## Where to go next
 
 [Multi requests](../api/multi_requests.md), the next page, sends many calls, reads or writes in one
-request.
+[[request]].
