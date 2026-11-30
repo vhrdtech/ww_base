@@ -33,6 +33,8 @@ Two macros do it from the calling crate's `Cargo.toml` at compile time:
 | `ww_api::full_version!()`       | a `FullVersion` from `CARGO_PKG_NAME` and `CARGO_PKG_VERSION_*` |
 | `ww_api::compact_version!(Trait)` | an `Option<CompactVersion>`                                |
 
-`#[ww_trait]` and `#[ww_api_root]` use exactly these to emit `<TRAIT>_FULL_GID: FullVersion` and `<TRAIT>_COMPACT_GID: Option<CompactVersion>` next to every API trait.
+`#[ww_trait]` and `#[ww_api_root]` use exactly these to emit `<TRAIT>_FULL_GID: FullVersion` and `<TRAIT>_COMPACT_GID: Option<CompactVersion>` next to every [[API trait]].
 
 `compact_version!` looks the trait up by crate and trait name in the `ww_global` registry. It returns `None` when the registry has no id, and `compact_version!()` gives the crate's own id. See [addressing](../nomicon/addressing_paths.md).
+
+The next chapter, [Evolution in depth](../evolution/versions.md), shows how versions and [[wire lines]] decide which changes an API may make.

@@ -31,7 +31,7 @@ The walks take the table: `AnyQuantity::to_si_f64(&table)`, `display(&table)`, a
 
 ## When the table lacks a unit
 
-A `Ref` the table doesn't list is shown by its name. It has no dimension and no factor, so a conversion over it refuses.
+A `Ref` the table doesn't list is shown by its name. It has no [[dimension]] and no factor, so a conversion over it refuses.
 
 `compact_in` refuses a `Def` whose identity the table lists with another definition. Two units with one identity and two meanings would compact into one.
 
@@ -39,6 +39,6 @@ A `Ref` the table doesn't list is shown by its name. It has no dimension and no 
 
 A value sent beside its API carries the compact form. `wire_weaver_client` compacts what it writes into an `AnyQuantity` against the API's model, and a device can compact against the units it uses.
 
-A tree that comes from another device is walked at most `MAX_UNIT_DEPTH` (32) levels deep. A deeper part has no dimension and is shown as `…`, so a hostile tree can't overflow the stack.
+A [[client]] walks a tree that comes from another device at most `MAX_UNIT_DEPTH` (32) levels deep. A deeper part has no [[dimension]] and is shown as `…`, so a hostile tree can't overflow the stack.
 
 The sizes of both forms are in the table on [Units known only at run time](runtime_units.md#what-it-costs).

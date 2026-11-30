@@ -4,6 +4,8 @@ level: advanced
 
 # Systems of units, serde and features
 
+`ww_si` turns on what a crate needs through cargo features. This page covers the larger ones: other systems of units, serde, the unit groups and building without the [[wire format]]. The next page, [Features of ww_si](ww_si_features.md), lists every feature.
+
 ## Other systems of units
 
 Beside SI there are two systems of units behind `ww_si`'s feature `systems`, which is on with `std`:
@@ -23,9 +25,9 @@ Values of two systems never add or convert by accident. A value crosses into SI 
 --8<-- "ww_si/tests/book_depth_runtime.rs:systems"
 ```
 
-The Gaussian factor holds π and the measured constant μ₀. So the conversion names the set of constants, here `Codata2022`, and a rounding.
+The Gaussian factor holds π and μ₀, a measured value. So the conversion names the set of measured values, here `Codata2022`, and a rounding.
 
-See the book's [Systems](https://exact.vhrd.tech/maths/systems/) and, for the model, [Physical quantities and systems of units](quantities_in_the_model.md).
+See the book's [Systems](https://exact.vhrd.tech/maths/systems/) and, for how the model tells [[physical quantities]] apart, [Physical quantities and systems of units](quantities_in_the_model.md).
 
 ## serde
 
@@ -35,10 +37,10 @@ See the book's [serde: configs and other formats](https://exact.vhrd.tech/wire/s
 
 ## The unit groups
 
-The unit markers are grouped by cargo feature. Each has its own dimension, symbol and exact scale, and `Per`, `Times` and `Sqrt` build the rest. See the book's [Units and dimensions](https://exact.vhrd.tech/start/units/), and [the feature table](ww_si_features.md).
+The [[unit markers]] are grouped by cargo feature. Each has its own [[dimension]], symbol and exact scale, and `Per`, `Times` and `Sqrt` build the rest. See the book's [Units and dimensions](https://exact.vhrd.tech/start/units/), and [the feature table](ww_si_features.md).
 
 ## Without the wire format
 
-The wire format is the feature `shrink_wrap`, on by default through `ww_si`. Without it `exact_units` has no dependencies and its types are plain Rust: a `Dim`'s exponents are halves in an `i8`.
+The [[wire format]] is the feature `shrink_wrap`, on by default through `ww_si`. Without it `exact_units` has no dependencies and its types are plain Rust: a `Dim`'s exponents are halves in an `i8`.
 
 Code that only checks units at compile time builds without the wire format. The bytes are the same whichever crate turns it on.

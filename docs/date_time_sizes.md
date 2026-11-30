@@ -4,7 +4,7 @@ level: advanced
 
 # Sizes of a DateTime
 
-A `DateTime` has no fixed width. `Year`, the optional fraction and the `Timezone` are self-describing, so the size depends on how far the year is from 2025 and on which fields are present.
+A `DateTime` has no set width. `Year`, the optional fraction and the `Timezone` are self-describing, so the size depends on how far the year is from 2025 and on which fields are present.
 
 ## What changes the size
 

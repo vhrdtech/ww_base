@@ -26,11 +26,11 @@ ww_version = "0.2"
 | `ApiHashPair<'i>`   | `no_docs` and `with_docs`, two hashes of an `ApiBundle`                                  |
 | `ApiHash<'i>`       | one hash value, shown as hex                                                            |
 
-All are `final_structure`. `pre` takes part in compatibility checks and `build` is metadata only. Enabling `std` adds owned `*Owned` forms, with `String` instead of `&str`.
+All are `final_structure`. `pre` takes part in compatibility checks and `build` is metadata only. Enabling `std` adds [[owned]] `*Owned` forms, with `String` instead of `&str`.
 
 ## Hashes of an API
 
-`ApiHashPair` lets a client detect any change to the API, not only the ones that bumped the version. It can still drop doc strings to save flash, and fall back to a cached full `ApiBundle` for compatibility checks. See [`ww_self`](../nomicon/model_bundle.md).
+`ApiHashPair` lets a [[client]] detect any change to the API, not only the ones that bumped the version. It can still drop doc strings to save flash, and fall back to a cached full `ApiBundle` for compatibility checks. See [`ww_self`](../nomicon/model_bundle.md).
 
 ## Compatibility checks
 
@@ -61,9 +61,9 @@ Link setup doesn't use them. It decides on the user API's `WireVersion` with `sa
 --8<-- "docs/generated/ww_version/wire_version_errors.txt"
 ```
 
-Line 0 is the design line (EVO-41): an API still being designed. Breaks need no new line there, no snapshots are saved, and `#[since]` is refused.
+Line 0 is the [[design line]] (EVO-41): an API still being designed. Breaks need no new line there, no [[snapshots]] are saved, and `#[since]` is refused.
 
-`#[ww_api_root]` emits a `<TRAIT>_WIRE_VERSION` constant from the crate's `[package.metadata.wire_weaver] wire = "w2.3"`, and `#[since]` names one.
+`#[ww_api_root]` emits a `<TRAIT>_WIRE_VERSION` const from the crate's `[package.metadata.wire_weaver] wire = "w2.3"`, and `#[since]` names one.
 
 ## Features
 
