@@ -10,7 +10,7 @@ The device picks the [[prefix]] and the number type of its timestamps and keeps 
 
 ## A clock that wraps
 
-Unsigned storage of a fixed width holds the time modulo 2^bits, so the number counts up to its largest value and starts again at 0. A 32-bit microsecond clock does this every 71.6 minutes. The table below lists the periods of the usual choices. Timestamps are never signed numbers or floats.
+Unsigned storage of a fixed width holds the time modulo 2^bits. The number counts up to its largest value, then starts again at 0. A 32-bit microsecond clock does this every 71.6 minutes. The table below lists the periods of the usual choices. Timestamps are never signed numbers or floats.
 
 ```text
 --8<-- "docs/generated/ww_si/wrap_periods.txt"
