@@ -66,7 +66,7 @@ A [[marker type]] is known by its crate and its name, not by its module path. It
 
 `ItemStruct::extra` is an optional field appended with a default of `None`. A plain struct writes the single 0 bit it wrote before, so its bytes and [signature](../nomicon/model_signatures.md) stay as they were. An older [[client]] skips the field. Signatures leave the definition out, so an API using `ww_si::units::Second` keeps its signature. `MarkerDef` keeps a catch-all for unknown kinds, so a reader treats a newer kind of [[marker type]] as one it can't convert.
 
-Definitions of the marker types of `exact_units` and `ww_si` come from the embedded [[snapshot|snapshots]]. A device leaves them out of its [[introspection]] data and the client puts them back. The [conformance corpus](../serdes/conformance.md) holds their bytes in the cases `model.marker_def.*` and `model.item_struct_extra.*` (TEST-23), through the derive, the [[dynamic client]] and Python.
+Definitions of the marker types of `exact_units` and `ww_si` come from the embedded [[snapshots]]. A device leaves them out of its [[introspection]] data and the client puts them back. The [conformance corpus](../serdes/conformance.md) holds their bytes in the cases `model.marker_def.*` and `model.item_struct_extra.*` (TEST-23), through the derive, the [[dynamic client]] and Python.
 
 On a device, [[marker types]] cost no code: they are zero-size types. Introspection data grows only by the definitions of the crate's own marker types:
 

@@ -14,7 +14,7 @@ The [[bounds]] may be left out in Rust source. The walker that reads your source
 --8<-- "@book/tests/quantities_api/src/lib.rs:fixed_items"
 ```
 
-The API model, [[snapshot|snapshots]], `ww`, Python and the scaffold always show all four arguments. `timeout` and `timeout_full` are the same type.
+The API model, [[snapshots]], `ww`, Python and the scaffold always show all four arguments. `timeout` and `timeout_full` are the same type.
 
 ## In a stream or a series
 
