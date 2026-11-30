@@ -45,3 +45,7 @@ A reading of 25.5 °C is 2550 [[steps]], which are the two bytes of the `i16` 25
 Celsius is one origin among several. A timestamp is a point too: its origin is the moment the device booted, and [Readings with their time](timed.md) uses it. A moment in POSIX time has the origin `UnixEpoch`. You can declare an origin of your own, such as a register that reads 0 at 25 °C, with the `origin!` macro. The `exact_units` book covers the algebra of [[points]], the [[origins]] it ships and your own, starting at [Points and amounts](https://exact.vhrd.tech/points/points/).
 
 [Points and origins in the model and in tools](points_and_origins.md) shows what `ww` and Python make of a point.
+
+## Where to go next
+
+[Timestamps](timestamps.md) puts the time of a device's clock on the wire.

@@ -61,3 +61,7 @@ A `Quantity` has the [[bounds]] in its type too, as `Quantity<Unit, Bounds>`. It
 [[Bounds]] cost no byte on the wire. A bounded value has the bytes of the unbounded one, and the device checks them while it decodes.
 
 Bounds also appear in the tools. `ww introspect` prints `[1..=16]` after the gain's type, so a person at the command line sees the limits without reading the source.
+
+## Where to go next
+
+[Quantities with a prefix](quantity.md) covers devices that pick the [[prefix]] of a value at run time.

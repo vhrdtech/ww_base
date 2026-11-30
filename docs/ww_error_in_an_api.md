@@ -96,3 +96,7 @@ error the device refused with. The [[dynamic client]], Python and `ww` read the 
 
 `tests/common_error` runs these through a generated [[server]], the generated client and the dynamic client;
 `wire_weaver_py`'s `test_errors.py` reads them from Python through the [[hub]].
+
+## Where to go next
+
+[What a call does](../basic/effects.md) marks what each item of an API does to the device.

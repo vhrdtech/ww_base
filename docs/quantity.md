@@ -50,6 +50,7 @@ A `Fixed` of the same value is one byte shorter, which is the price of a device 
 
 ## Where to go next
 
+- [Temperatures and other points](points.md), the next chapter, measures a value from a zero of its own.
 - [Bounds](bounds.md) limits a quantity to a range, as it limits a `Fixed`.
 - [Converting and comparing quantities](conversions.md) covers rounding, overflow and the integer arithmetic of a small CPU.
 - [Constructors and bytes of a Quantity](quantity_reference.md) lists every constructor and more byte layouts.

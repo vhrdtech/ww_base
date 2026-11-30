@@ -39,3 +39,5 @@ In a `Series`, `t` is a column like any other. 32 `Timed<Volt>` samples at a 40 
 ## Where to go next
 
 [Time points and the full time on the host](time_points.md) picks another time type. One is for when 71.6 minutes between two items is not enough, another for when a millisecond clock is enough. The page also shows the host side of a [[timed]] [[stream]].
+
+The next chapter, [Using the standard library](using.md), builds devices from ready-made [[API traits]].
