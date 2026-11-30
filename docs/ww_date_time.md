@@ -4,11 +4,11 @@ level: advanced
 
 # ww_date_time
 
-`ww_date_time` gives device APIs a compact ISO 8601 date and time. It is nibble-packed instead of a fixed-width timestamp.
+`ww_date_time` gives device APIs a compact ISO 8601 date and time. It is nibble-packed, so a date close to now takes few bytes.
 
 `DateTime` is built from a `NaiveDate`, a `NaiveTime` and a `Timezone`. The crate is `no_std` by default and depends only on `shrink_wrap`. An optional `chrono` feature converts to and from `chrono`'s own types, for host code.
 
-Add it to a device API crate:
+Add it to a device [[API crate]]:
 
 ```toml
 [dependencies]
@@ -30,7 +30,7 @@ All are `self_describing`, and `Timezone` has `ww_repr = u1`. `OtherTimezone` ha
 
 The day is not checked against the month. A `frac` is left out when zero, and goes up to 1 999 999 999 only in a leap second, which `NaiveTime::from_hms_opt` checks.
 
-Every type derives `Copy`, `Clone`, `PartialEq`, `Eq`, `PartialOrd`, `Ord` and `Hash`. With `std` each gets an owned `*Owned` form.
+Every type derives `Copy`, `Clone`, `PartialEq`, `Eq`, `PartialOrd`, `Ord` and `Hash`. With `std` each gets an [[owned]] `*Owned` form.
 
 ## Construction
 

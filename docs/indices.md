@@ -4,7 +4,7 @@ level: advanced
 
 # Indices and sequence numbers on the wire
 
-A position in a table or a wrapping frame counter has the same algebra as a [point](points.md). The table's start is the origin, and the amounts are counts of the same thing.
+A position in a table or a wrapping frame counter has the same algebra as a [point](points.md). The table's start is the [[origin]], and the amounts are counts of the same thing.
 
 | Type                | Counts                                              |
 |---------------------|-----------------------------------------------------|
@@ -26,7 +26,7 @@ An `IndexFrom1` refuses 0 on decode, and every bounded one a number outside its 
 
 ## In the model and in tools
 
-In the API model they are instances of `Index` and `IndexFrom1` with `[Of, T, B]`, and of `Seq` with `[Of, T]`. So a client knows what a number counts. `ww` and the dynamic client show them with it:
+In the API model they are instances of `Index` and `IndexFrom1` with `[Of, T, B]`, and of `Seq` with `[Of, T]`. So a [[client]] knows what a number counts. `ww` and the [[dynamic client]] show them with it:
 
 | Value              | Shown                 |
 |--------------------|-----------------------|
@@ -34,4 +34,4 @@ In the API model they are instances of `Index` and `IndexFrom1` with `[Of, T, B]
 | a position from 1  | `#2 (Item, from 1)`   |
 | a sequence number  | `seq 41 (Frame)`      |
 
-A number written into one is checked against its type, its bounds and the 0 of an `IndexFrom1` before it is sent. See [writing a value](units_in_tools.md#writing-a-value).
+A number written into one is checked against its type, its [[bounds]] and the 0 of an `IndexFrom1` before it is sent. See [writing a value](units_in_tools.md#writing-a-value).

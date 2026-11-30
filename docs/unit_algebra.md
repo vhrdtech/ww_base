@@ -29,7 +29,7 @@ Each line also reads as `C / A` and `C / B`, and the factors may swap.
 
 `ww_si` checks every line against the SI exponents when it compiles, so the table can't be wrong. A unit with an offset scale, such as °C, can't be in it. `Newton * Meter` is a `Joule` (work); a torque comes from `Torque` values.
 
-The numbers are computed in `f32` through each unit's scale, in `f64` where an operand is stored as `F64`. The result is stored as `F32` or `F64` without a prefix. So operators suit hosts and chips with a floating-point unit, and the wire form stays the device's choice through `quantize`. The operators need the `f32` feature.
+The numbers are computed in `f32` through each unit's scale, in `f64` where an operand is stored as `F64`. The result is stored as `F32` or `F64` without a [[prefix]]. So operators suit hosts and chips with a floating-point unit, and the wire form stays the device's choice through `quantize`. The operators need the `f32` feature.
 
 ## Exact integer arithmetic
 
@@ -44,13 +44,13 @@ Timestamps and durations need integers that never round. These methods keep inte
 | `a.wrapping_sub(&b)`      | `a - b`, the same way                                                           |
 | `t0.steps(&dt)`           | `t0`, `t0 + dt`, `t0 + 2·dt`, .. without end, as `wrapping_add` computes them   |
 
-The `checked_` methods give `None` when the result doesn't fit. All of them give `None` for floats, which use the operators. The `wrapping_` methods and `steps` also give `None` when `b` is not a whole number of `a`'s prefix: 40 µs added to a time in ms.
+The `checked_` methods give `None` when the result doesn't fit. All of them give `None` for floats, which use the operators. The `wrapping_` methods and `steps` also give `None` when `b` is not a whole number of `a`'s [[prefix]]: 40 µs added to a time in ms.
 
 ```rust
 --8<-- "ww_si/tests/book_depth_quantity.rs:exact"
 ```
 
-A batched stream's generated `<name>_push_many` stamps a block of samples the same way, on the [time point](time_points.md#which-time-point) of its [[Timed]] items.
+A batched [[stream]]'s generated `<name>_push_many` stamps a block of samples the same way, on the [time point](time_points.md#which-time-point) of its [[Timed]] items.
 
 ## Gains, resistances and other quantities
 

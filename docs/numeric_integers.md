@@ -8,7 +8,7 @@ Two devices of one API may store a value in different number types: a `u32` here
 
 ## Integer
 
-An `Integer` is a sign and a magnitude. The magnitude is the narrowest unsigned type that holds every number type you enabled:
+An `Integer` is a sign and an absolute value. The absolute value is stored in the narrowest unsigned type that holds every number type you enabled:
 
 | Number types enabled          | `Magnitude` |
 |-------------------------------|-------------|
@@ -37,4 +37,4 @@ Back into a number type, `NumericBaseType::from_integer` is exact or `None`. `fr
 | `to_i128()`          | the exact value of an integer variant                       |
 | `unsigned_bits()`    | the width an unsigned counter wraps at: `U32` and `UVlq32` give 32 |
 
-The `From` impls let an API take `impl Into<NumericValue>`. Scaling by a prefix is not here: `ww_si`'s comparisons and conversions take the sign and magnitude from `to_integer()` and scale them with `exact_units`' kernel.
+The `From` impls let an API take `impl Into<NumericValue>`. Scaling by a [[prefix]] is not here: `ww_si`'s comparisons and conversions take the sign and absolute value from `to_integer()` and scale them with `exact_units`' kernel.

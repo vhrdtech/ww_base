@@ -4,7 +4,7 @@ level: advanced
 
 # Run-time scales
 
-A `Fixed`'s scale is a type. Some scales are known only once the device runs, yet are exact: a video stream's time base (H.264's `num_units_in_tick ÷ time_scale`, an MP4 timescale), a JPEG quantization step, an HRD rate of 2^(6 + bit_rate_scale) bit/s.
+A `Fixed`'s scale is a type. Some scales are known only once the device runs, yet are exact. One is a video [[stream]]'s time base: H.264's `num_units_in_tick ÷ time_scale`, or an MP4 timescale. Others are a JPEG quantization [[step]] and an HRD rate of 2^(6 + bit_rate_scale) bit/s.
 
 `ww_si::Scaled<U, T>` is a number `T` at such a scale, with the unit `U` still in the type. `Ticks<T>` is `Scaled<Second, T>`.
 
@@ -36,8 +36,8 @@ A `Scaled` is its number, then its `RunScale`. The `Ticks<u64>` above is 17 byte
 
 ## In the model and in tools
 
-In the API model both are the derived structs, and the unit of a `Scaled` is its first type argument. `ww`, Python and the dynamic client read and write a `Scaled` as the struct `{ value, scale: { num, den, pow2 } }` for now.
+In the API model both are the derived structs, and the unit of a `Scaled` is its first type argument. `ww`, Python and the [[dynamic client]] read and write a `Scaled` as the struct `{ value, scale: { num, den, pow2 } }` for now.
 
-They don't run the canonical-form check, which is Rust code the model can't carry. A non-canonical scale they send is refused by the device.
+They don't run the canonical-form check, which is Rust code the model can't carry. The device refuses a non-canonical scale they send.
 
-A scale that lives in another field or register is a different case: a SunSpec `*_SF`, a BLE format descriptor's exponent. The standard library's tracker has it as STD-77.
+A scale that lives in another field or register is a different case: a SunSpec `*_SF`, a BLE format descriptor's exponent. The [[standard library]]'s tracker has it as STD-77.
