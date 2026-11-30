@@ -25,7 +25,7 @@ Values of two systems never add or convert by accident. A value crosses into SI 
 --8<-- "ww_si/tests/book_depth_runtime.rs:systems"
 ```
 
-The Gaussian factor holds π and μ₀, a measured value. So the conversion names the set of measured values, here `Codata2022`, and a rounding.
+The Gaussian factor holds π and the measured constant μ₀. So the conversion names the set of constants, here `Codata2022`, and a rounding.
 
 See the book's [Systems](https://exact.vhrd.tech/maths/systems/) and, for how the model tells [[physical quantities]] apart, [Physical quantities and systems of units](quantities_in_the_model.md).
 

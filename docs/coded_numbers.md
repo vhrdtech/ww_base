@@ -43,7 +43,7 @@ The walker reads every shape from the codec's source:
 | `Offset`           | video's narrow-range quantizers              |
 | `MantissaExponent` | the streams' scales                          |
 
-A `Table` names the `[..]` literal of a `const` in the codec's module. Its numbers are literals or `+`, `-`, `*` and `<<` of them. The walker evaluates no `const` code, so a table computed in one is refused, naming it.
+A `Table` names the array literal of a `const` in the codec's module. Its numbers are literals or `+`, `-`, `*` and `<<` of them. The walker evaluates no `const` code, so a table computed in one is refused, naming it.
 
 A codec whose shape has no algorithm yet (`ALaw`) is shown as its code.
 

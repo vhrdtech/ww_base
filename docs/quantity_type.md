@@ -60,4 +60,4 @@ A scale that has no SI name, such as 1/65535 or a Q format's 2⁻¹⁵, is still
 --8<-- "ww_si/tests/book_depth_quantity.rs:any"
 ```
 
-Adding, comparing and converting give the same result, or the same refusal, for a `Fixed` and the `Quantity` it converts to. A randomized test runs both sides over every scale ([`ww_si/tests/parity.rs`]). [Units known only at run time](runtime_units.md) explains `AnyQuantity`.
+Adding, comparing and converting give the same result, or the same refusal, for a `Fixed` and the `Quantity` it converts to. A property test runs both sides over every scale ([`ww_si/tests/parity.rs`]). [Units known only at run time](runtime_units.md) explains `AnyQuantity`.

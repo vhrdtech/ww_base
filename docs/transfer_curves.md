@@ -42,7 +42,7 @@ Python's `ww.Quantity` has `light` (the float), `light_exact` (a `fractions.Frac
 
 ## How the walker reads a curve
 
-The walker reads a curve from its source: `impl Curve for Pq { const DEF: CurveDef<'static> = Pq::DEF; }`. It substitutes the `const` items the definition names:
+The walker reads a curve from its source: `impl Curve for Pq { const DEF: CurveDef<'static> = Pq::DEF; }`. It puts in the constants the definition names:
 
 - `Pq::M1`;
 - a module's `const PQ_FORM: CurveForm = ..`;
