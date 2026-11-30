@@ -10,9 +10,9 @@ The distinction catches real mistakes. Adding two readings of 25 °C is meaningl
 
 ## Points and amounts
 
-The thermometer declares its temperature as `Point<Celsius, Fixed<Kelvin, Centi, i16>>`. The first argument is the origin, the place where the scale starts: 0 °C. The second is the `Fixed` that counts the distance from the origin, here in steps of 0.01 K stored in an `i16`. That range covers −327.68 °C to 327.67 °C, which is enough for a thermometer.
+The thermometer declares its temperature as `Point<Celsius, Fixed<Kelvin, Centi, i16>>`. The first argument is the [[origin]], the place where the scale starts: 0 °C. The second is the `Fixed` that counts the distance from the origin, here in [[steps]] of 0.01 K stored in an `i16`. That range covers −327.68 °C to 327.67 °C, which is enough for a thermometer.
 
-The figure marks two readings and the amount between them. Rules follow from it: two points give an amount, and a point plus an amount gives a point.
+The figure marks two readings and the amount between them. Rules follow from it: two [[points]] give an amount, and a point plus an amount gives a point.
 
 --8<-- "docs/assets/point_amount.svg"
 
@@ -32,16 +32,16 @@ The origin decides how a point is shown: `Display` writes degrees Celsius. The d
 
 ## The same bytes as the number
 
-A point costs nothing on the wire. It is exactly the number of its `Fixed`, and the origin exists only in the type. [`book_units.rs:point_bytes`] checks it:
+A [[point]] costs nothing on the wire. It is exactly the number of its `Fixed`, and the [[origin]] exists only in the type. [`book_units.rs:point_bytes`] checks it:
 
 ```rust
 --8<-- "ww_si/tests/book_units.rs:point_bytes"
 ```
 
-A reading of 25.5 °C is 2550 steps, which are the two bytes of the `i16` 2550. The host knows from the API that these bytes count 0.01 K from 0 °C, so it shows `25.5 °C`.
+A reading of 25.5 °C is 2550 [[steps]], which are the two bytes of the `i16` 2550. The host knows from the API that these bytes count 0.01 K from 0 °C, so it shows `25.5 °C`.
 
 ## Other origins
 
-Celsius is one origin among several. A timestamp is a point too: its origin is the moment the device booted, and [Readings with their time](timed.md) uses it. A moment in POSIX time has the origin `UnixEpoch`. You can declare an origin of your own, such as a register that reads 0 at 25 °C, with the `origin!` macro. The `exact_units` book covers the algebra of points, the origins it ships and your own, starting at [Points and amounts](https://exact.vhrd.tech/points/points/).
+Celsius is one origin among several. A timestamp is a point too: its origin is the moment the device booted, and [Readings with their time](timed.md) uses it. A moment in POSIX time has the origin `UnixEpoch`. You can declare an origin of your own, such as a register that reads 0 at 25 °C, with the `origin!` macro. The `exact_units` book covers the algebra of [[points]], the [[origins]] it ships and your own, starting at [Points and amounts](https://exact.vhrd.tech/points/points/).
 
 [Points and origins in the model and in tools](points_and_origins.md) shows what `ww` and Python make of a point.

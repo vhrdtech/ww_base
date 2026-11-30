@@ -17,7 +17,7 @@ On the wire and in memory a `Fixed` is exactly its `T`. A timeout kept as `share
 
 ## Declaring a Fixed
 
-An API crate names each `Fixed` it uses once, as a type alias, and uses the alias in its traits. These are the thermometer's three, from [`book_units.rs:fixed_types`]:
+An [[API crate]] names each `Fixed` it uses once, as a type alias, and uses the alias in its traits. These are the thermometer's three, from [`book_units.rs:fixed_types`]:
 
 ```rust
 --8<-- "ww_si/tests/book_units.rs:fixed_types"
@@ -25,7 +25,7 @@ An API crate names each `Fixed` it uses once, as a type alias, and uses the alia
 
 `Temperature` is a `Point` of a `Fixed`. A point is a reading on a scale that starts somewhere, and [Temperatures and other points](points.md) explains why the thermometer needs one.
 
-A value comes from `try_new`, which checks it, or from `bounded`, which panics on a value outside the bounds and fails the build in `const` code. `Display` shows the number with its unit, and `Debug` shows the type's meaning too. The lines below come from [`book_units.rs:fixed_values`]:
+A value comes from `try_new`, which checks it, or from `bounded`, which panics on a value outside the [[bounds]] and fails the build in `const` code. `Display` shows the number with its unit, and `Debug` shows the type's meaning too. The lines below come from [`book_units.rs:fixed_values`]:
 
 ```rust
 --8<-- "ww_si/tests/book_units.rs:fixed_values"
@@ -47,11 +47,11 @@ A `Fixed` costs nothing on the wire. [`book_units.rs:fixed_bytes`] writes four v
 --8<-- "ww_si/tests/book_units.rs:fixed_bytes"
 ```
 
-The 1500 µs timeout has the four bytes of the `u32` 1500, and the `Gain` has the one byte of the `u8` 8. Nothing about the unit, the step or the bounds is sent. Both sides of a link know them from the API, and the type checks them on each side.
+The 1500 µs timeout has the four bytes of the `u32` 1500, and the `Gain` has the one byte of the `u8` 8. Nothing about the unit, the [[step]] or the [[bounds]] is sent. Both sides of a link know them from the API, and the type checks them on each side.
 
 --8<-- "docs/assets/same_bytes.svg"
 
-*A temperature and the plain `i16` with the same value have the same two bytes. The unit, the step and the origin are in the type only.*
+*A temperature and the plain `i16` with the same value have the same two bytes. The unit, the step and the [[origin]] are in the type only.*
 
 A `Fixed` therefore replaces a bare integer in a [[property]] at no cost. It also keeps the device and the host from disagreeing about what the integer means: both read the same type.
 
@@ -69,5 +69,5 @@ The other aliases are `Secs`, `Nanos`, `Minutes`, `Hours`, `Days` and `Hz`, the 
 
 - [Bounds](bounds.md) shows what happens to a value outside the range, on the device and in your program.
 - [Quantities with a prefix](quantity.md) covers the other type of `ww_si`, for devices that choose their own scale.
-- [Units in properties, methods and series](units_in_an_api.md) declares `Fixed` values in an API trait.
+- [Units in properties, methods and series](units_in_an_api.md) declares `Fixed` values in an [[API trait]].
 - [Unit algebra](unit_algebra.md) multiplies and divides them, with the result's unit as a type.

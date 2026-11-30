@@ -10,7 +10,7 @@ This page shows the bounds of a `Fixed` and of a `Quantity`, and the three place
 
 ## Bounds of a Fixed
 
-The fourth argument of `Fixed` is the bounds. `Range<1, 16>` on the thermometer's `Gain` accepts the stored values 1 to 16. A `Fixed` without a fourth argument is unbounded and accepts every value its storage holds.
+The fourth argument of `Fixed` is the [[bounds]]. `Range<1, 16>` on the thermometer's `Gain` accepts the stored values 1 to 16. A `Fixed` without a fourth argument is unbounded and accepts every value its storage holds.
 
 The figure shows the gain's range. A write of 8 is inside it. A write of 0 or of 20 is outside, and the type refuses both.
 
@@ -20,10 +20,10 @@ The figure shows the gain's range. A write of 8 is inside it. A write of 0 or of
 
 ## Where a value is checked
 
-A value meets the bounds in three places, and each one refuses a bad value in its own way.
+A value meets the [[bounds]] in three places, and each one refuses a bad value in its own way.
 
 1. **Building a value in your code.** `bounded` takes a value written in the source. A bad value fails the build in `const` code and panics anywhere else. `try_new` takes a value that arrives at run time, from a user or a file, and returns an error.
-2. **Decoding bytes.** A device decodes a request before it calls your handler. A value outside the bounds is a decode error, so the handler never runs.
+2. **Decoding bytes.** A device decodes a [[request]] before it calls your [[handler]]. A value outside the bounds is a decode error, so the handler never runs.
 3. **A tool that knows only the introspection data.** The `ww` tool and the Python module read the bounds from the device's [[introspection]] data and refuse a bad value before they send anything.
 
 [`book_units.rs:refused`] shows the first two:
@@ -42,7 +42,7 @@ The [Properties](../basic/properties.md) chapter follows a write of 20 from a ho
 
 ## Bounds of a Quantity
 
-A `Quantity` has the bounds in its type too, as `Quantity<Unit, Bounds>`. Its bounds are in the unit itself, whatever prefix a value comes with. `RangeDec<0, 33, -1>` stands for 0 to 3.3: its two numbers are written with the exponent as the third argument, so `33` with `-1` is 3.3.
+A `Quantity` has the [[bounds]] in its type too, as `Quantity<Unit, Bounds>`. Its bounds are in the unit itself, whatever [[prefix]] a value comes with. `RangeDec<0, 33, -1>` stands for 0 to 3.3: its two numbers are written with the exponent as the third argument, so `33` with `-1` is 3.3.
 
 [`book_units.rs:rail`] declares a supply rail from 0 V to 3.3 V and tries three values:
 
@@ -58,6 +58,6 @@ A `Quantity` has the bounds in its type too, as `Quantity<Unit, Bounds>`. Its bo
 
 ## What bounds cost
 
-Bounds cost no byte on the wire. A bounded value has the bytes of the unbounded one, and the device checks them while it decodes.
+[[Bounds]] cost no byte on the wire. A bounded value has the bytes of the unbounded one, and the device checks them while it decodes.
 
 Bounds also appear in the tools. `ww introspect` prints `[1..=16]` after the gain's type, so a person at the command line sees the limits without reading the source.
