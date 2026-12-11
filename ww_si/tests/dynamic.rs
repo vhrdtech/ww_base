@@ -164,3 +164,44 @@ fn compacted_to_references() {
         Err(ww_si::CompactError::Conflict(id))
     );
 }
+
+/// A value in a unit that takes no such prefix is written in the unit itself, as `Fixed` writes it: 9000 centidegrees
+/// is `90 °`, not `9000 c°` (exact_units IO-24); a unit that takes the prefix keeps it.
+#[test]
+fn quantity_in_a_unit_without_the_prefix() {
+    use ww_si::tree;
+    use ww_si::units::{Degree, Minute, Phase};
+    let shown = |p: Prefix, v: NumericValue, e: &'static ww_si::UnitExpr| {
+        (
+            tree::quantity(p, &v, &e).to_string(),
+            format!("{:#}", tree::quantity(p, &v, &e)),
+        )
+    };
+    let phase = <Phase<Degree> as Unit>::EXPR;
+    assert_eq!(
+        shown(Prefix::Centi, NumericValue::U16(9000), phase),
+        ("90 °".into(), "90 °".into())
+    );
+    assert_eq!(
+        shown(Prefix::Centi, NumericValue::I32(-1234), phase),
+        ("-12.34 °".into(), "-12.34 °".into())
+    );
+    assert_eq!(
+        ww_si::Fixed::<Phase<Degree>, ww_si::prefix::Centi, u16>::new(9000).to_string(),
+        tree::quantity(Prefix::Centi, &NumericValue::U16(9000), &phase).to_string()
+    );
+    let minute = <Minute as Unit>::EXPR;
+    assert_eq!(
+        shown(Prefix::Milli, NumericValue::U32(5), minute).0,
+        "0.005 min"
+    );
+    assert_eq!(
+        shown(Prefix::Kilo, NumericValue::U8(3), minute).0,
+        "3000 min"
+    );
+    let volt = <units::Volt as Unit>::EXPR;
+    assert_eq!(
+        shown(Prefix::Milli, NumericValue::U16(3300), volt),
+        ("3300 mV".into(), "3.3 V".into())
+    );
+}

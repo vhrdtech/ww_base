@@ -2,6 +2,7 @@
 
 ### 🐛 Fixes
 
+- `tree::quantity` writes a value whose unit takes no such prefix in the unit itself, `90 °` not `9000 c°` (STD-37).
 - exact_units at c132f58: `TimePoint::wrapping_add`'s `time_point!` macro named its own inherent `Point::wrapping_add` by its full self type, ambiguous since exact_units' new `Scaled<U, u8>`/`<U, u16>`/`<U, u32>` also have one (no behavior change).
 - `Quantity::to_fixed` with a float on either side gives the exact value or `None`, as exact_units' `Fixed::to` does since NUM-30 (STD-59 parity): 516558.94 mV of an `f32` is no `f32` of µV. An `f32` into an integer storage is rounded once and checked on the integer kernel (`PrefixRatio::cmp_scaled_f32`), no `f64` and no 128-bit code for storages up to 32 bits; into a float storage, and from an `f64`, it goes through `Fixed::from_scaled` (a host's path, `Magnitude` code in a firmware that converts into a float `Fixed`).
 * `to_f32()` scales by one exact power of ten instead of repeated `* 10` / `/ 10`, so `Second::milli(2u8)` is
