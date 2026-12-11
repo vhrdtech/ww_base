@@ -26,4 +26,5 @@
 
 ### 🐛 Fixes
 
+- `WriteDetail` has no `Debug` supertrait, so a typed detail links no `Debug` code in firmware (STD-138).
 - The crate doc example builds: its error enum takes the `borrowed` directive.

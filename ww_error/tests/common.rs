@@ -211,6 +211,17 @@ fn raw_detail_is_the_same_bytes() {
     );
 }
 
+/// A value waiting to be written prints no detail of its own: `WriteDetail` has no `Debug` to call.
+#[test]
+fn raw_value_prints_without_the_detail_type() {
+    let typed: CommonError<'_, Holder> = CommonError::InUse {
+        by: Detail::Typed(Holder::Usb),
+    };
+    let raw = typed.as_raw();
+    assert_eq!(raw.to_string(), "In use by typed detail");
+    assert!(format!("{raw:?}").contains("typed detail"));
+}
+
 /// A text detail is the same through the raw form.
 #[test]
 fn raw_text_detail() {

@@ -18,13 +18,14 @@ pub type RawCommonErrorOwned = crate::CommonErrorOwned<RawDetailOwned>;
 
 /// A typed detail written through a pointer, so the code that writes a common error is one copy for every
 /// detail type (`&dyn WriteDetail` in [RawDetail::Value]). Implemented for every `Unsized` type; `Sync`, so an
-/// error holding one can be sent between threads.
-pub trait WriteDetail: fmt::Debug + Sync {
+/// error holding one can be sent between threads. No `Debug` supertrait: it would link the detail type's `Debug`
+/// code into a firmware that only writes the value.
+pub trait WriteDetail: Sync {
     /// Writes the value as `SerializeShrinkWrap::ser_shrink_wrap` does.
     fn write_detail(&self, wr: &mut BufWriter<'_>) -> Result<(), Error>;
 }
 
-impl<D: SerializeShrinkWrap + fmt::Debug + Sync> WriteDetail for D {
+impl<D: SerializeShrinkWrap + Sync> WriteDetail for D {
     fn write_detail(&self, wr: &mut BufWriter<'_>) -> Result<(), Error> {
         const { assert_unsized(<D as SerializeShrinkWrap>::ELEMENT_SIZE) };
         self.ser_shrink_wrap(wr)
@@ -85,7 +86,7 @@ impl fmt::Debug for RawDetail<'_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             RawDetail::Bytes(bytes) => bytes.fmt(f),
-            RawDetail::Value(value) => value.fmt(f),
+            RawDetail::Value(_) => f.write_str("typed detail"),
         }
     }
 }
@@ -95,7 +96,7 @@ impl fmt::Display for RawDetail<'_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             RawDetail::Bytes(bytes) => write!(f, "typed detail {:02x?}", bytes.0),
-            RawDetail::Value(value) => write!(f, "{value:?}"),
+            RawDetail::Value(_) => f.write_str("typed detail"),
         }
     }
 }
