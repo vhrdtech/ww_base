@@ -10,7 +10,7 @@ Each crate keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file 
 
 - Repository: ww_crc, ww_date_time, ww_error, ww_global, ww_keyed, ww_numeric, ww_si and ww_version live in vhrdtech/ww_base; take them by git from there.
 - shrink_wrap and exact_units come by git from romixlab/shrink_wrap and romixlab/exact_units.
-- ww_error: `CommonError` details are `Detail`, text or a device's typed value; wire `w2.0` (STD-118, EVO-59).
+- ww_error: `CommonError` details are `Detail`, text or a device's typed value; wire `w2.0` (STD-138, EVO-102).
 
 ### 🚀 Features
 

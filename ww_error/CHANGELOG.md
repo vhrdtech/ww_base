@@ -8,12 +8,12 @@
   "Numbers are typed"): same byte on the wire, so every API embedding `CommonError` through `#[common]` shows the
   new type in its model with no source change of its own; a caller that builds `InvalidArgument` by hand writes
   `Index::new(n)` instead of the bare number. Depends on `ww_si` (`counting`) now.
-- `CommonError` text fields are `Detail::text(..)`, capped at 64 bytes, not `MaxLen`; wire line `w2.0` (STD-118, EVO-59).
+- `CommonError` text fields are `Detail::text(..)`, capped at 64 bytes, not `MaxLen`; wire line `w2.0` (STD-138, EVO-102).
 
 ### 🚀 Features
 
-- `CommonError<'i, D>` carries a device's typed detail; `RawDetail`, `as_raw()`, `typed::<D>()` (STD-118).
-- `to_raw()`, `as_borrowed_with()`, `Detail::as_text()` and `DetailOwned::as_text()` move between detail forms (STD-118).
+- `CommonError<'i, D>` carries a device's typed detail; `RawDetail`, `as_raw()`, `typed::<D>()` (STD-138).
+- `to_raw()`, `as_borrowed_with()`, `Detail::as_text()` and `DetailOwned::as_text()` move between detail forms (STD-138).
 - `CommonError::DOCS` (variant names and doc lines in discriminant order) and `name()` on `CommonError` and `CommonErrorOwned` (STD-16): tools name a common error without the crate's definition.
 - `CommonError::make_owned()` (`std`): the same error owning its strings (STD-16).
 * New crate (STD-16): `CommonError` (`Unsupported`, `InvalidArgument { arg, reason }`, `InUse { by }`, `Busy`,

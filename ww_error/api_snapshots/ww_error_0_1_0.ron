@@ -1,8 +1,8 @@
 // ww_error 0.1.0 traits and types, saved by `ww api save`.
 // Do not edit, bump the crate version and save a new snapshot instead.
-// shrink_wrap sha256: b1eef221dbfca7e33695db69dee4f457f4e79a24bda5fe952e50a0f76ba77359
+// shrink_wrap sha256: df342ff11495e6340ecb795d92de9e977aa7aadf4a71703f980692ab0d28e62d
 (magic: 2837124336, ww_self_version: (major: 0, minor: 11, patch: 0), root: (docs: [
-    "Errors every WireWeaver API can return (STD-16), with typed details (STD-118).",
+    "Errors every WireWeaver API can return (STD-16), with typed details (STD-138).",
     "",
     "[CommonError] is not part of any API\'s error enum: a handler returns it beside the API\'s own error and the",
     "protocol carries it on its own (`ww_client_server::ErrorKind::Common`), so every client sees the same type",

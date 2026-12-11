@@ -1,5 +1,5 @@
 #![cfg_attr(not(feature = "std"), no_std)]
-//! Errors every WireWeaver API can return (STD-16), with typed details (STD-118).
+//! Errors every WireWeaver API can return (STD-16), with typed details (STD-138).
 //!
 //! [CommonError] is not part of any API's error enum: a handler returns it beside the API's own error and the
 //! protocol carries it on its own (`ww_client_server::ErrorKind::Common`), so every client sees the same type
