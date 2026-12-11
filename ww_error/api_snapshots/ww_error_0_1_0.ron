@@ -1,8 +1,8 @@
 // ww_error 0.1.0 traits and types, saved by `ww api save`.
 // Do not edit, bump the crate version and save a new snapshot instead.
-// shrink_wrap sha256: 3436988f2189b5fb4dcd173dd595cf90b6eb6580680abeb2dd0eded663ecc4b3
-(magic: 2837124336, ww_self_version: (major: 0, minor: 10, patch: 0), root: (docs: [
-    "Errors every WireWeaver API can return (STD-16).",
+// shrink_wrap sha256: b1eef221dbfca7e33695db69dee4f457f4e79a24bda5fe952e50a0f76ba77359
+(magic: 2837124336, ww_self_version: (major: 0, minor: 11, patch: 0), root: (docs: [
+    "Errors every WireWeaver API can return (STD-16), with typed details (STD-118).",
     "",
     "[CommonError] is not part of any API\'s error enum: a handler returns it beside the API\'s own error and the",
     "protocol carries it on its own (`ww_client_server::ErrorKind::Common`), so every client sees the same type",
@@ -10,7 +10,7 @@
     "",
     "```",
     "use shrink_wrap::prelude::*;",
-    "use ww_error::CommonError;",
+    "use ww_error::{CommonError, Detail};",
     "",
     "#[derive_shrink_wrap(borrowed, derive(Debug, PartialEq, Eq, Clone), ww_repr = unib32)]",
     "pub enum I2cError {",
@@ -20,14 +20,16 @@
     "",
     "// a helper returns `CommonError`; a handler\'s `?` turns it into the runtime\'s `Error<I2cError>`",
     "fn check_power(on: bool) -> Result<(), CommonError<\'static>> {",
-    "    if on { Ok(()) } else { Err(CommonError::NoPower { rail: MaxLen::new_unchecked(\"VIO\") }) }",
+    "    if on { Ok(()) } else { Err(CommonError::NoPower { rail: Detail::text(\"VIO\") }) }",
     "}",
     "let e = check_power(false).unwrap_err();",
     "assert_eq!(e.to_string(), \"No power on VIO\");",
     "assert_eq!(e.name(), \"NoPower\");",
     "```",
     "",
-    "Strings are bounded and may be empty: a device that saves flash sends `\"\"`.",
+    "The fields that say who or why (`reason`, `by`, `rail`) are a [Detail]: a bounded text, or a value of the",
+    "detail type `D` that the device declares once. A text may be empty: a device that saves flash sends `\"\"`. A",
+    "typed detail keeps the text out of the device\'s flash, and a host prints it from the type\'s `Display`.",
 ], crate_idx: 0, trait_name: "ww_error", items: [], compact_id: None, meta: None), types: [
     SkippedFullVersion(crate_idx: 1, type_name: "Index", signature: [
         81,
@@ -87,8 +89,10 @@
         "Errors every item of every API can answer with, carried by the protocol beside the API\'s own error type.",
         "",
         "`Unsupported` means the device knows the call and can\'t do what was asked; a call that has no implementation",
-        "at all is the framework\'s `Unimplemented` instead.",
-    ], ident: "CommonError", generics: [], variants: [
+        "at all is the framework\'s `Unimplemented` instead. `D` is the device\'s detail type, see [Detail].",
+    ], ident: "CommonError", generics: [
+        (ident: "D", kind: Type),
+    ], variants: [
         (docs: [
             "Not supported by this device (a mode, a range, a feature of the call).",
         ], ident: "Unsupported", fields: Unit, discriminant: 0, since: None),
@@ -102,12 +106,16 @@
             ]), docs: [
                 "Position of the argument, starting at 0.",
             ], slot: None, series_opaque: false),
-            (ident: Some("reason"), default: None, since: None, ty: MaxLen(max_len: Fixed(64), ty: String), docs: [], slot: None, series_opaque: false),
+            (ident: Some("reason"), default: None, since: None, ty: Instance(type_idx: 4, args: [
+                Type(Param(0)),
+            ]), docs: [], slot: None, series_opaque: false),
         ]), discriminant: 1, since: None),
         (docs: [
             "In use by {by}.",
         ], ident: "InUse", fields: Named([
-            (ident: Some("by"), default: None, since: None, ty: MaxLen(max_len: Fixed(32), ty: String), docs: [], slot: None, series_opaque: false),
+            (ident: Some("by"), default: None, since: None, ty: Instance(type_idx: 4, args: [
+                Type(Param(0)),
+            ]), docs: [], slot: None, series_opaque: false),
         ]), discriminant: 2, since: None),
         (docs: [
             "Busy with another operation, try again later.",
@@ -115,17 +123,23 @@
         (docs: [
             "Not possible in the current state: {reason}.",
         ], ident: "WrongState", fields: Named([
-            (ident: Some("reason"), default: None, since: None, ty: MaxLen(max_len: Fixed(64), ty: String), docs: [], slot: None, series_opaque: false),
+            (ident: Some("reason"), default: None, since: None, ty: Instance(type_idx: 4, args: [
+                Type(Param(0)),
+            ]), docs: [], slot: None, series_opaque: false),
         ]), discriminant: 4, since: None),
         (docs: [
             "No power on {rail}.",
         ], ident: "NoPower", fields: Named([
-            (ident: Some("rail"), default: None, since: None, ty: MaxLen(max_len: Fixed(16), ty: String), docs: [], slot: None, series_opaque: false),
+            (ident: Some("rail"), default: None, since: None, ty: Instance(type_idx: 4, args: [
+                Type(Param(0)),
+            ]), docs: [], slot: None, series_opaque: false),
         ]), discriminant: 5, since: None),
         (docs: [
             "Refused: {reason}.",
         ], ident: "Refused", fields: Named([
-            (ident: Some("reason"), default: None, since: None, ty: MaxLen(max_len: Fixed(64), ty: String), docs: [], slot: None, series_opaque: false),
+            (ident: Some("reason"), default: None, since: None, ty: Instance(type_idx: 4, args: [
+                Type(Param(0)),
+            ]), docs: [], slot: None, series_opaque: false),
         ]), discriminant: 6, since: None),
         (docs: [
             "Timed out.",
@@ -136,9 +150,30 @@
             (ident: Some("code"), default: None, since: None, ty: NumericAny(Base(U32)), docs: [], slot: None, series_opaque: false),
         ]), discriminant: 8, since: None),
     ], path: None, instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Enum((size: UnsizedFinalStructure, repr: UNib32, crate_idx: 0, docs: [
+        "Who or why, in a field of a [CommonError]: a text, or a value of the device\'s own detail type `D`.",
+        "",
+        "`D` is an `Unsized` type (an evolvable enum or struct, the default for both), checked where a typed detail is",
+        "written ([CommonError::as_raw]) or read back from raw bytes. Its `Display` gives the text a host prints,",
+        "usually from its doc lines (the derive\'s `display`). [Infallible], the default, means no detail type: only",
+        "[Text](Detail::Text) can be built.",
+    ], ident: "Detail", generics: [
+        (ident: "D", kind: Type),
+    ], variants: [
+        (docs: [
+            "Free text, at most [DETAIL_TEXT_BYTES_MAX] bytes; may be empty.",
+        ], ident: "Text", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: MaxLen(max_len: Fixed(64), ty: String), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 0, since: None),
+        (docs: [
+            "A value of the detail type the device declares (`#[ww_api_root(detail = D)]`).",
+        ], ident: "Typed", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: Param(0), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 1, since: None),
+    ], path: None, instance_of: None, future_version: Some(Off))), crate_idx: 0),
 ], traits: [], ext_crates: [
     (crate_id: "ww_error", version: (major: 0, minor: 1, patch: 0, pre: None, build: None)),
     (crate_id: "exact_units", version: (major: 0, minor: 1, patch: 1, pre: None, build: None)),
-], root_omitted: None, wire: Some((line: 1, revision: 0)), ext_wire: Some([
-    Some((line: 1, revision: 0)),
-]), settings: None, moved_types: None)
+], root_omitted: None, wire: Some((line: 2, revision: 0)), ext_wire: Some([
+    Some((line: 2, revision: 0)),
+]), settings: None, moved_types: None, detail: None)

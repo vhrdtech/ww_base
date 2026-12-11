@@ -44,7 +44,7 @@ A [[handler]] of a [[method]] returning `Result<T, E>` returns `Result<T, wire_w
 ```rust
 fn claim(&mut self) -> Result<(), CommonError<'static>> {
     if self.uart_active {
-        return Err(CommonError::InUse { by: MaxLen::new_unchecked("USART2") });
+        return Err(CommonError::InUse { by: Detail::text("USART2") });
     }
     Ok(())
 }

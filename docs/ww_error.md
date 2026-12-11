@@ -28,7 +28,7 @@ A [[common error]] is not part of your API's own error enum. A [[handler]] retur
 | `Timeout` | Timed out. | |
 | `Fault { code: u32 }` | Hardware fault {code:#x}. | Device-specific code. |
 
-The strings are bounded: `reason` holds at most 64 bytes, `by` 32 and `rail` 16. They may also be empty. A device that wants to save flash sends an empty string, and the message leaves that part out.
+`reason`, `by` and `rail` are a [[detail]], `Detail`: a text of at most 64 bytes (`Detail::text("VIO")`), or a value of the device's own detail type (see [Typed details](#typed-details)). A text may be empty. A device that wants to save flash sends an empty text (`Detail::none()`), and the message leaves that part out.
 
 `Unsupported` is not the framework's `Unimplemented`. `Unimplemented` means that the device has no implementation at all, for example a handler that returns it or an item left out. It stays a framework error.
 
@@ -54,15 +54,35 @@ An empty string leaves its part out of the message. [`book_errors.rs:empty`] sho
 --8<-- "docs/generated/ww_error/empty.txt"
 ```
 
+## Typed details
+
+A text names a resource for a person, not for a program. A device can name it with a value instead: its own detail type, an enum of its pins, rails or functions. `CommonError<'i, D>` takes it as its second parameter, `Infallible` by default, and a detail is then `Detail::Text` or `Detail::Typed(D)`. The type must be unsized: an enum or a struct that can evolve, not `final_structure`, and its `Display` gives the message. [`book_errors.rs:typed_type`] declares one:
+
+```rust
+--8<-- "ww_error/tests/book_errors.rs:typed_type"
+```
+
+[`book_errors.rs:typed`] returns `InUse` with it and prints the message and the bytes:
+
+```rust
+--8<-- "ww_error/tests/book_errors.rs:typed"
+```
+
+```text
+--8<-- "docs/generated/ww_error/typed.txt"
+```
+
+A host that knows the device's detail type reads the value back. A host that doesn't still reads the error, and the value's bytes stay as they are (`RawDetail`). A plain `CommonError` (`D = Infallible`) refuses a typed detail on decode, and `with_detail_type()` turns it into a device's `CommonError<'_, D>`, so helpers written without a detail type still work.
+
 ## On the wire
 
-A [[common error]] is its variant's number, then its fields. [`book_errors.rs:wire`] checks the bytes of `InUse` and of `Busy`:
+A [[common error]] is its variant's number, then its fields. A [[detail]] is a tag nibble, 0 for a text and 1 for a typed value, then the text or the value. [`book_errors.rs:wire`] checks the bytes of `InUse` and of `Busy`:
 
 ```rust
 --8<-- "ww_error/tests/book_errors.rs:wire"
 ```
 
-`InUse` is the variant number 2, the string `USART2`, and the string's length at the back, as everywhere in the [[wire format]]. `Busy` has no fields, so it is one byte.
+`InUse` is the variant number 2, the tag 0 of a text, the string `USART2`, and the string's length at the back, as everywhere in the [[wire format]]. `Busy` has no fields, so it is one byte.
 
 The list may grow. `CommonError` ends in the variant `Unknown(u32)`. A variant that a later `ww_error` adds reaches an older host as `Unknown(n)`, not as a decode error. [`book_errors.rs:unknown`] reads the bytes of a variant number 12:
 

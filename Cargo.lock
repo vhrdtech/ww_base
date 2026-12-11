@@ -471,7 +471,7 @@ dependencies = [
 [[package]]
 name = "shrink_wrap"
 version = "0.2.0"
-source = "git+https://github.com/romixlab/shrink_wrap#ebc7a7bacce0ec48d57c684c9dc7b456fd53ab46"
+source = "git+https://github.com/romixlab/shrink_wrap#1e8468913abf2a2b5d5db18aa31eb1d13ebfa35a"
 dependencies = [
  "defmt",
  "either",
@@ -483,7 +483,7 @@ dependencies = [
 [[package]]
 name = "shrink_wrap_derive"
 version = "0.2.0"
-source = "git+https://github.com/romixlab/shrink_wrap#ebc7a7bacce0ec48d57c684c9dc7b456fd53ab46"
+source = "git+https://github.com/romixlab/shrink_wrap#1e8468913abf2a2b5d5db18aa31eb1d13ebfa35a"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
