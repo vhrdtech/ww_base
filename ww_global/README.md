@@ -87,6 +87,7 @@ Each family takes a block with gaps left for related traits to come.
 | 145 | trait | `ww_user_info::UserInfo` |
 | 146 | trait | `ww_counters::Counters` |
 | 147 | trait | `ww_dfu::Inventory` |
+| 152 | trait | `ww_pixels::PixelStrip` |
 | 512 | crate | `wire_weaver_usb_link` |
 | 513 | crate | `ww_client_server` |
 | 1073741824 | trait | `ww_log::LogText` |

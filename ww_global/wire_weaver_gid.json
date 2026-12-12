@@ -52,6 +52,7 @@
     { "id": 145, "trait": "ww_user_info::UserInfo" },
     { "id": 146, "trait": "ww_counters::Counters" },
     { "id": 147, "trait": "ww_dfu::Inventory" },
+    { "id": 152, "trait": "ww_pixels::PixelStrip" },
     { "id": 512, "crate": "wire_weaver_usb_link" },
     { "id": 513, "crate": "ww_client_server" },
     { "id": 514, "trait": "global_boot_api::Boot" },

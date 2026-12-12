@@ -52,3 +52,4 @@
 515 trait global_boot_api::Missing
 516 trait global_fixture_api::GlobalDemo
 1073741824 trait ww_log::LogText
+152 trait ww_pixels::PixelStrip
