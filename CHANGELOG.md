@@ -31,3 +31,7 @@ Each crate keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file 
 - ww_error: the crate doc example builds again (STD-16).
 - ww_global: a ledger id above `u32::MAX` fails the build instead of wrapping (API-20).
 
+### ⚙️ Miscellaneous Tasks
+
+- ww_global: `convert_case` build-dependency raised 0.11 to 0.12, matching wire_weaver (P2401#17dec-2332).
+

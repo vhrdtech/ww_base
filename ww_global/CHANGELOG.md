@@ -29,6 +29,7 @@
 
 ### ⚙️ Miscellaneous Tasks
 
+* `convert_case` build-dependency raised 0.11 to 0.12, matching wire_weaver_core/derive (P2401#17dec-2332).
 * `build.rs` writes into `OUT_DIR` instead of overwriting `src/lib.rs` on every build.
 * Moved from `ww_stdlib` into the `wire_weaver` repo root, `repository` now points to `vhrdtech/wire_weaver`.
 
