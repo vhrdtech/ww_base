@@ -1,0 +1,17 @@
+# The files of this api_snapshots/ directory with their SHA-256, written by `ww api save`.
+# Codegen includes this file, so a snapshot added here rebuilds the crates that read the directory.
+# `ww api check` fails when it doesn't match the files: run `ww api save` again rather than editing it.
+index_format = 1
+
+[files]
+"superseded/ww_date_time_0_1_0-type-DateTime-1959dd876f94abeb.ww" = "1959dd876f94abeb1738d1eae1250195c6ef5b7aa4e94ea7464a9ce608234123"
+"superseded/ww_date_time_0_1_0-type-DateTime-6d1da27192fa775b.ww" = "6d1da27192fa775b7358f96871dc08828177b1e8e26dcfbba676a58087034e17"
+"superseded/ww_date_time_0_1_0-type-NaiveDate-6b9e0931f1de2fb4.ww" = "6b9e0931f1de2fb43477a6842a3a9f3d4db04b217a1991e9953efdaab18523dd"
+"superseded/ww_date_time_0_1_0-type-NaiveDate-7c956ecd29b9d708.ww" = "7c956ecd29b9d7086cf1193393c4494380a135fc287b61d94fa8841e7347e2ba"
+"superseded/ww_date_time_0_1_0-type-NaiveTime-377e934121afd708.ww" = "377e934121afd70863480f0dfb2c845e11b364c933d8098949d374900c333808"
+"superseded/ww_date_time_0_1_0-type-NaiveTime-99c00b2ba4e010c8.ww" = "99c00b2ba4e010c895764ddab78947eab655678ab33a8fba3e242bbdfb4d2154"
+"superseded/ww_date_time_0_1_0-type-OtherTimezone-199fa05739d67da4.ww" = "199fa05739d67da417c29e28771c93342c90a552a387a8af8b4a5fa6f63b6797"
+"superseded/ww_date_time_0_1_0-type-OtherTimezone-1d52d91a97ee2ddd.ww" = "1d52d91a97ee2ddd8635e958ee7bc4876cdffb42fff4113a0f884da25430ee18"
+"superseded/ww_date_time_0_1_0-type-Timezone-920cf8980abded20.ww" = "920cf8980abded20efdc5c9b3d7e5408e03e071f2196e1476f63bfb9bd7243fd"
+"superseded/ww_date_time_0_1_0-type-Timezone-d1e1ac925ca4dfe8.ww" = "d1e1ac925ca4dfe828ceb6dd8ddd59fc333afb1b39b51886238e6ad1b05d2589"
+"ww_date_time_0_1_0.ron" = "f035cc3f8835492fed56513d8b7e7acdb662feabcb2268b200f092d80f6f3f95"
