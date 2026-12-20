@@ -12,6 +12,9 @@ and version numbers only (`PathKind::GlobalCompact`), 2 bytes and up. See
 
 - One id per trait, keyed `crate::Trait`, in the same number space as the crate ids (a few crates have one too:
   `ww_log`'s id names its types in recorder tracks, link and protocol crates carry theirs in `CompactVersion`).
+- The registry takes the standard library's traits and the API traits of vhrdtech and romixlab projects (the
+  framework's test fixtures included), by hand in the same way. A trait sent in hot bus frames gets an id up to 63:
+  one byte on the wire (SRV-61). Traits of other projects wait for their own range (SRV-102).
 - Ids live only in `wire_weaver_gid.json` and are assigned by hand. Code never carries the number: the codegen
   looks a trait's id up by crate and trait name, so moving it to another module, reordering traits or adding a
   sibling trait changes nothing.
@@ -20,7 +23,8 @@ and version numbers only (`PathKind::GlobalCompact`), 2 bytes and up. See
 - `assigned_ids.lock` is the append-only record of every id ever assigned; after adding an id, run `just gid-lock`.
   A test (`tests/registry.rs`) fails when an id changes or vanishes, on duplicates and on an id in a reserved range;
   WireWeaver's standard library fails its own test when one of its public `#[ww_trait]`s has no id (or isn't in
-  `no_id`).
+  `no_id`). A repository with registered traits checks in its own test that each one still exists (WireWeaver's
+  `tests/global_ids`).
 
 ## Ranges
 
@@ -30,9 +34,10 @@ Ids are `UNib32` on the wire, so small numbers are shorter: `0..=7` take one nib
 | Ids       | For                                                                                               |
 |-----------|---------------------------------------------------------------------------------------------------|
 | 0-7       | `ww_log` (crate) and `ww_log::LogDefmt` only; 2-7 stay free until real use shows a trait is requested globally a lot |
-| 8-63      | the device contract and common IO: firmware and board info, identity, firmware update, clock, indication, GPIO, UART, I2C, SPI, CAN, ADC, PWM |
-| 64-511    | all other reusable traits; 144-151 the device contract read rarely, where the payload outweighs the id (last reset, user info, counters, firmware inventory) |
-| 512+      | link and protocol crates                                                                          |
+| 8-63      | the device contract and common IO: firmware and board info, identity, firmware update, clock, indication, GPIO, UART, I2C, SPI, CAN, ADC, PWM; a project's traits sent in hot bus frames |
+| 64-511    | all other reusable traits and a project's other API traits; 144-151 the device contract read rarely, where the payload outweighs the id (last reset, user info, counters, firmware inventory) |
+| 512-1023  | link and protocol crates; the framework's test fixtures                                           |
+| 1024-4095 | reserved for registered traits of other projects (SRV-102)                                        |
 | 2^30      | `ww_log::LogText`: the first id of 11 nibbles. A text log spends far more on each record than on the id |
 
 Each family takes a block with gaps left for related traits to come.
@@ -90,6 +95,9 @@ Each family takes a block with gaps left for related traits to come.
 | 152 | trait | `ww_pixels::PixelStrip` |
 | 512 | crate | `wire_weaver_usb_link` |
 | 513 | crate | `ww_client_server` |
+| 514 | trait | `global_boot_api::Boot` (test fixture) |
+| 515 | trait | `global_boot_api::Missing` (test fixture) |
+| 516 | trait | `global_fixture_api::GlobalDemo` (test fixture) |
 | 1073741824 | trait | `ww_log::LogText` |
 
 ## File format

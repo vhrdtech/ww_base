@@ -134,3 +134,41 @@ fn assigned_ids() {
         "{LOCK} and wire_weaver_gid.json disagree:\n{errors}"
     );
 }
+
+/// The README's id table lists every entry of the registry and nothing else, as `| id | kind | `name` ... |`.
+#[test]
+fn readme_lists_every_id() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("README.md");
+    let readme = std::fs::read_to_string(&path).unwrap();
+    let table = readme
+        .split("\n## Ids\n")
+        .nth(1)
+        .expect("README.md has an `## Ids` section");
+    let table = table.split("\n## ").next().unwrap();
+    let mut listed = HashSet::new();
+    for row in table.lines().filter(|l| l.starts_with('|')) {
+        let cells: Vec<_> = row.split('|').map(str::trim).collect();
+        let Ok(id) = cells[1].parse::<u32>() else {
+            continue;
+        };
+        let name = cells[3].split('`').nth(1).unwrap_or_default();
+        let entry = ENTRIES
+            .iter()
+            .find(|e| e.id == id)
+            .unwrap_or_else(|| panic!("README.md lists id {id}, which is not in the registry"));
+        assert_eq!(
+            (kind_str(entry.kind), entry.name),
+            (cells[2], name),
+            "README.md row of id {id}"
+        );
+        listed.insert(id);
+    }
+    for e in ENTRIES {
+        assert!(
+            listed.contains(&e.id),
+            "README.md's id table has no row for id {} ({})",
+            e.id,
+            e.name
+        );
+    }
+}
