@@ -14,6 +14,7 @@ Each crate keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file 
 
 ### 🚀 Features
 
+- ww_version: `GlobalTypeId` implements `Debug` (CBUS-1).
 - ww_global: 56-59 reserved for Chorus's own bus roles; Chorus test fixtures take 517-518 (CBUS-1).
 - ww_global: project API traits take hand-assigned ids, up to 63 for hot bus frames; 1024-4095 reserved (SRV-61).
 - ww_usb_id: new crate, one USB device identity (`UsbId`, `UsbSerial`, `UsbPath`, `UsbDevice`, `UsbMatch`) for every repository (STD-139).
