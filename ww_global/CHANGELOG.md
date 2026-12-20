@@ -25,6 +25,7 @@
 
 ### 🐛 Fixes
 
+* The README's id table lists the test fixture ids 514-516; a test keeps the table equal to the registry.
 * The build refuses a ledger id above `u32::MAX` instead of wrapping it onto a smaller id (API-20).
 
 ### ⚙️ Miscellaneous Tasks

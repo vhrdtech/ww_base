@@ -24,6 +24,7 @@ Each crate keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file 
 
 ### 🐛 Fixes
 
+- ww_global: the README's id table lists the test fixture ids 514-516, checked by a test.
 - ww_error: `WriteDetail` has no `Debug` supertrait, so a typed detail links no `Debug` code in firmware (STD-138).
 - ww_si: `tree::quantity` writes 9000 centidegrees as `90 °`, as `Fixed` does, not `9000 c°` (STD-37).
 - Takes exact_units 0.1.1 (cf60c92) and shrink_wrap ebc7a7b; ww_si, ww_error and ww_date_time snapshots re-saved (STD-37).
