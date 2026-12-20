@@ -10,6 +10,7 @@
 
 ### 🚀 Features
 
+* Project API traits take hand-assigned ids like the stdlib's, up to 63 for hot bus frames; 1024-4095 reserved (SRV-61).
 * `trait_hash(crate_id, trait_name)`: the 32-bit FNV-1a hash of a trait's crate and name (SRV-53), a `const fn`. A server without introspection finds the trait a `GlobalFull` path names by it, codegen refuses an API in which two traits hash the same.
 * `WW_CLIENT_SERVER` global id (513).
 * `ww_log::LogText` takes id 2^30, the first of 11 nibbles: text logs don't need a short id (API-20).

@@ -3,6 +3,10 @@
     {
       "ids": [2, 7],
       "reason": "one nibble on the wire: kept free until real use shows a trait is requested globally a lot"
+    },
+    {
+      "ids": [1024, 4095],
+      "reason": "registered traits of other projects, two bytes on the wire (SRV-102)"
     }
   ],
   "ids": [
