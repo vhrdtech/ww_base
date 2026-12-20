@@ -8,7 +8,7 @@ export NEXTEST_TEST_THREADS := if jobs != "" { jobs } else { env_var_or_default(
 ww := env_var_or_default('WW', 'ww')
 
 # Crates with API snapshots (`api_snapshots/`), checked by `ww api check` in `just lint`
-api_crates := "ww_date_time ww_error ww_global ww_keyed ww_numeric ww_si ww_version"
+api_crates := "ww_date_time ww_error ww_global ww_keyed ww_numeric ww_si ww_usb_id ww_version"
 
 # List all available targets
 default:
@@ -40,7 +40,7 @@ check:
     cargo check -p ww_si --no-default-features --features=f32,u16,defmt
     # Fixed on a firmware: no number type of NumericValue beyond what it enables (u64 storage without the u64 feature)
     cargo check -p ww_si --no-default-features --features=time,information,counting,dimensionless,u16
-    for c in ww_crc ww_date_time ww_error ww_global ww_keyed ww_numeric ww_si ww_version; do \
+    for c in ww_crc ww_date_time ww_error ww_global ww_keyed ww_numeric ww_si ww_usb_id ww_version; do \
         cargo check -q -p $c --no-default-features --target thumbv6m-none-eabi || exit 1; done
 
 # Format, manifests, spelling, clippy and rustdoc as CI runs them, warnings are errors; then `just api-check`

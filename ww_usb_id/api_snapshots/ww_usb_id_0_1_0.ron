@@ -1,0 +1,100 @@
+// ww_usb_id 0.1.0 traits and types, saved by `ww api save`.
+// Do not edit, bump the crate version and save a new snapshot instead.
+// shrink_wrap sha256: f139f9443b55a9900575148ba3ca33133dc0fd0f0672a6fcb046e89e6a4e4687
+(magic: 2837124336, ww_self_version: (major: 0, minor: 14, patch: 0), root: (docs: [
+    "USB device identity, one set of types for firmware, host libraries and tools.",
+    "",
+    "- [UsbId]: the vendor and product id, written `c0de:cafe`.",
+    "- [UsbSerial]: the serial-number string descriptor.",
+    "- [UsbPath]: the bus and the port chain the host enumerated the device on, written `003-1.2`.",
+    "- [UsbDevice]: all three, and the rule for which of them names one device: the serial when present, else the",
+    "  path. Written as its key, `usb:c0de:cafe:SERIAL` or `usb:c0de:cafe@003-1.2`.",
+    "- [UsbMatch]: a filter over a [UsbDevice] by vendor id, product ids, serial and path.",
+    "",
+    "Each type is a shrink_wrap type with the same bytes on every target and needs no allocator. See",
+    "`docs/ww_usb_id.md`.",
+], crate_idx: 0, trait_name: "ww_usb_id", items: [], compact_id: None, meta: None), types: [
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A USB device as the host sees it: its id, its serial number if it reports one, and where it is plugged in.",
+        "",
+        "Its [identity](Self::identity) is the serial when present, else the path: two devices with the same id and no",
+        "serial are told apart by the port each is plugged into. It is written as its key, `usb:c0de:cafe:SERIAL` with a",
+        "serial and `usb:c0de:cafe@003-1.2` without one, so the text holds the identity only; a device with neither is",
+        "`usb:c0de:cafe`.",
+    ], ident: "UsbDevice", generics: [], fields: Named([
+        (ident: Some("id"), default: None, since: None, ty: OutOfLine(type_idx: 1), docs: [
+            "The vendor and product id.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("serial"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 2)), docs: [
+            "The serial number, `None` when the device reports none.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("path"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 3)), docs: [
+            "Where the host enumerated the device, `None` where the host gives no path.",
+        ], slot: None, series_opaque: false),
+    ]), sparse: false, path: None, instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Sized(size_bits: 0), crate_idx: 0, docs: [
+        "The vendor and product id of a USB device descriptor, written and parsed as `c0de:cafe` (lsusb\'s form).",
+        "",
+        "The two fields are the raw `idVendor` and `idProduct` of the descriptor, so every value is valid.",
+    ], ident: "UsbId", generics: [], fields: Named([
+        (ident: Some("vid"), default: None, since: None, ty: NumericAny(Base(U16)), docs: [
+            "`idVendor`, the vendor id the USB-IF assigned.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("pid"), default: None, since: None, ty: NumericAny(Base(U16)), docs: [
+            "`idProduct`, the vendor\'s product id.",
+        ], slot: None, series_opaque: false),
+    ]), sparse: false, path: None, instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: UnsizedFinalStructure, crate_idx: 0, docs: [
+        "The serial number of a USB device, its `iSerialNumber` string descriptor, 1 to [LEN_MAX](Self::LEN_MAX) bytes.",
+        "",
+        "On the wire it is exactly a string. Two serials are equal when their bytes are; [UsbMatch](crate::UsbMatch)",
+        "compares them ignoring ASCII case.",
+    ], ident: "UsbSerial", generics: [], fields: Unnamed([
+        (ident: None, default: None, since: None, ty: MaxLen(max_len: Fixed(378), ty: String), docs: [
+            "The descriptor\'s text, 1 to 378 bytes.",
+        ], slot: None, series_opaque: false),
+    ]), sparse: false, path: None, instance_of: None, extra: Some((transparent: true, marker: None)))), crate_idx: 0),
+    InLine(ty: Struct((size: UnsizedFinalStructure, crate_idx: 0, docs: [
+        "Where the host enumerated a USB device: the bus and the chain of hub ports from the root hub, written and parsed",
+        "as `003-1.2`.",
+        "",
+        "The bus is the host\'s own name for it, as nusb\'s `bus_id` gives it: `003` on Linux, the top byte of the",
+        "location id in hex on macOS (`14`), and on Windows the location path of the root hub",
+        "(`PCIROOT(0)#PCI(0103)#PCI(0000)#USBROOT(0)`), whose `#USB(n)` steps after it are the ports. A path names a",
+        "device only on its host, and only while it stays plugged into the same port.",
+        "",
+        "A bus of digits only compares by its number, so `3-1.2` and `003-1.2` are the same path; each is written as it",
+        "was given.",
+    ], ident: "UsbPath", generics: [], fields: Named([
+        (ident: Some("bus"), default: None, since: None, ty: MaxLen(max_len: Fixed(128), ty: String), docs: [
+            "The host\'s name of the bus, 1 to 128 bytes without whitespace, `-`, `@` or `:`.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("ports"), default: None, since: None, ty: MaxLen(max_len: Fixed(7), ty: Vec(NumericAny(Base(U8)))), docs: [
+            "The hub ports from the root hub to the device, 1 to 7.",
+        ], slot: None, series_opaque: false),
+    ]), sparse: false, path: None, instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A filter over [UsbDevice]s: a vendor id with any of a list of product ids, a serial and a path, each optional.",
+        "",
+        "A device matches when it passes every part that is set: no vendor id matches any id, an empty product list",
+        "matches any product of the vendor, a serial compares ignoring ASCII case and needs the device to report one, and",
+        "a path needs the device to have the same path.",
+    ], ident: "UsbMatch", generics: [], fields: Named([
+        (ident: Some("vid"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U16))), docs: [
+            "The vendor id, `None` for any.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("pids"), default: None, since: None, ty: MaxLen(max_len: Fixed(8), ty: Vec(NumericAny(Base(U16)))), docs: [
+            "The product ids, empty for any; only with a vendor id.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("serial"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 2)), docs: [
+            "The serial, compared ignoring ASCII case; `None` for any.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("path"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 3)), docs: [
+            "The path; `None` for any.",
+        ], slot: None, series_opaque: false),
+    ]), sparse: false, path: None, instance_of: None, extra: None)), crate_idx: 0),
+], traits: [], ext_crates: [
+    (crate_id: "ww_usb_id", version: (major: 0, minor: 1, patch: 0, pre: None, build: None)),
+], root_omitted: None, wire: Some((line: 1, revision: 0)), ext_wire: Some([
+    Some((line: 1, revision: 0)),
+]), settings: None, moved_types: None, detail: None, short_name: None)

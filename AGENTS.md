@@ -6,14 +6,14 @@ Guidance for AI code assistants working in this repository.
 
 ww_base holds the base types and identity crates of [WireWeaver](https://github.com/vhrdtech/wire_weaver):
 quantities (`ww_si`), numbers with their type (`ww_numeric`), versions and `GlobalTypeId` (`ww_version`), the global
-id ledger (`ww_global`), common errors (`ww_error`), dates (`ww_date_time`), keyed array wire types (`ww_keyed`) and
-the CRCs (`ww_crc`). They stand on [shrink_wrap](https://github.com/romixlab/shrink_wrap) (the wire format) and
+id ledger (`ww_global`), common errors (`ww_error`), dates (`ww_date_time`), keyed array wire types (`ww_keyed`), USB
+device identity (`ww_usb_id`) and the CRCs (`ww_crc`). They stand on [shrink_wrap](https://github.com/romixlab/shrink_wrap) (the wire format) and
 [exact_units](https://github.com/romixlab/exact_units) (the units), both by git, and on nothing of WireWeaver.
 WireWeaver, its standard library and tools take these crates by git.
 
 Read `docs/ww_si.md` and `docs/exact_units.md` first, then the page of the crate you touch (`ww_numeric.md`,
-`ww_version.md`, `ww_error.md`, `ww_date_time.md`) and for units `units_in_the_model.md`, `points.md`, `indices.md`,
-`rounding.md`, `magnitude.md`, `customary.md`. The docs are published in the standard library section of the
+`ww_version.md`, `ww_error.md`, `ww_date_time.md`, `ww_usb_id.md`) and for units `units_in_the_model.md`,
+`points.md`, `indices.md`, `rounding.md`, `magnitude.md`, `customary.md`. The docs are published in the standard library section of the
 WireWeaver book, which assembles them from this repository: links to other pages of the book (`../api/..`,
 `../serdes/..`) only resolve there. Prefer the docs to the source; where they are unclear, the source and its
 comments are authoritative.
@@ -29,6 +29,7 @@ comments are authoritative.
 | `ww_error/` | `CommonError` |
 | `ww_date_time/` | `DateTime`, `NaiveDate`, `NaiveTime` |
 | `ww_keyed/` | `KeyEvent` |
+| `ww_usb_id/` | `UsbId`, `UsbSerial`, `UsbPath`, `UsbDevice`, `UsbMatch` |
 | `ww_crc/` | CRC statics, table size by feature |
 | `docs/` | the pages of these crates |
 
