@@ -53,3 +53,5 @@
 516 trait global_fixture_api::GlobalDemo
 1073741824 trait ww_log::LogText
 152 trait ww_pixels::PixelStrip
+517 trait chorus_bus_api::Joint
+518 trait chorus_bus_api::Imu

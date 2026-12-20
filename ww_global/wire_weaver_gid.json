@@ -5,6 +5,10 @@
       "reason": "one nibble on the wire: kept free until real use shows a trait is requested globally a lot"
     },
     {
+      "ids": [56, 59],
+      "reason": "Chorus's own bus roles, sent in hot frames: heartbeat and node info (CBUS-2), bus time (CBUS-5); assigned when the traits exist"
+    },
+    {
       "ids": [1024, 4095],
       "reason": "registered traits of other projects, two bytes on the wire (SRV-102)"
     }
@@ -62,6 +66,8 @@
     { "id": 514, "trait": "global_boot_api::Boot" },
     { "id": 515, "trait": "global_boot_api::Missing" },
     { "id": 516, "trait": "global_fixture_api::GlobalDemo" },
+    { "id": 517, "trait": "chorus_bus_api::Joint" },
+    { "id": 518, "trait": "chorus_bus_api::Imu" },
     { "id": 1073741824, "trait": "ww_log::LogText" }
   ],
   "no_id": []

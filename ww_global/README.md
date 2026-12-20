@@ -34,7 +34,7 @@ Ids are `UNib32` on the wire, so small numbers are shorter: `0..=7` take one nib
 | Ids       | For                                                                                               |
 |-----------|---------------------------------------------------------------------------------------------------|
 | 0-7       | `ww_log` (crate) and `ww_log::LogDefmt` only; 2-7 stay free until real use shows a trait is requested globally a lot |
-| 8-63      | the device contract and common IO: firmware and board info, identity, firmware update, clock, indication, GPIO, UART, I2C, SPI, CAN, ADC, PWM; a project's traits sent in hot bus frames |
+| 8-63      | the device contract and common IO: firmware and board info, identity, firmware update, clock, indication, GPIO, UART, I2C, SPI, CAN, ADC, PWM; a project's traits sent in hot bus frames; 56-59 reserved for Chorus's own bus roles (heartbeat and node info, bus time) |
 | 64-511    | all other reusable traits and a project's other API traits; 144-151 the device contract read rarely, where the payload outweighs the id (last reset, user info, counters, firmware inventory) |
 | 512-1023  | link and protocol crates; the framework's test fixtures                                           |
 | 1024-4095 | reserved for registered traits of other projects (SRV-102)                                        |
@@ -98,6 +98,8 @@ Each family takes a block with gaps left for related traits to come.
 | 514 | trait | `global_boot_api::Boot` (test fixture) |
 | 515 | trait | `global_boot_api::Missing` (test fixture) |
 | 516 | trait | `global_fixture_api::GlobalDemo` (test fixture) |
+| 517 | trait | `chorus_bus_api::Joint` (test fixture) |
+| 518 | trait | `chorus_bus_api::Imu` (test fixture) |
 | 1073741824 | trait | `ww_log::LogText` |
 
 ## File format
