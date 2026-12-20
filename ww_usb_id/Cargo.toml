@@ -1,0 +1,30 @@
+[package]
+name = "ww_usb_id"
+version = "0.1.0"
+authors.workspace = true
+description = "USB device identity: vendor and product id, serial number, bus and port chain, and a filter over them"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[package.metadata.wire_weaver]
+wire = "w1.0"
+
+[features]
+default = ["std"]
+# the owned wire traits and std::error::Error
+std = ["shrink_wrap/std"]
+# defmt::Format for every type
+defmt = ["dep:defmt", "shrink_wrap/defmt"]
+
+[dependencies]
+defmt = { workspace = true, optional = true }
+shrink_wrap.workspace = true
+
+[dev-dependencies]
+book_outputs.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true

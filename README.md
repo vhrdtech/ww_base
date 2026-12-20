@@ -28,6 +28,7 @@ it.
 | `ww_error` | `CommonError`: the errors every API can return |
 | `ww_date_time` | `DateTime` with typed, bounded calendar fields |
 | `ww_keyed` | wire types of keyed resource arrays (`keyed!`) |
+| `ww_usb_id` | USB device identity: `UsbId` (`c0de:cafe`), `UsbSerial`, `UsbPath` (`003-1.2`), `UsbDevice` and its key, the filter `UsbMatch` |
 | `ww_crc` | the CRCs of WireWeaver's framer, link, block, settings and stream crates, one table each, sized by feature |
 
 Every crate but `ww_crc` keeps its API snapshots in `api_snapshots/`: WireWeaver's `ww api check` compares the source
@@ -35,7 +36,7 @@ with them, so a change that breaks the wire or the API needs a version bump.
 
 ## Documentation
 
-The pages in [`docs/`](docs) describe the quantity, number, version, date and error types and how exact units appear
+The pages in [`docs/`](docs) describe the quantity, number, version, date, error and USB identity types and how exact units appear
 on the wire and in an API's model. They are published in the standard library section of the
 [WireWeaver book](https://ww.vhrd.tech/), which assembles them from this repository, so their links to other parts of
 the book work there. [`FEATURES.md`](FEATURES.md) tracks what is done and planned.

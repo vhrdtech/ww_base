@@ -686,6 +686,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "ww_usb_id"
+version = "0.1.0"
+dependencies = [
+ "book_outputs",
+ "defmt",
+ "proptest",
+ "shrink_wrap",
+]
+
+[[package]]
 name = "ww_version"
 version = "0.2.0"
 dependencies = [

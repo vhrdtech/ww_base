@@ -9,6 +9,7 @@ members = [
     "ww_keyed",
     "ww_numeric",
     "ww_si",
+    "ww_usb_id",
     "ww_version",
 ]
 
