@@ -5,8 +5,8 @@
       "reason": "one nibble on the wire: kept free until real use shows a trait is requested globally a lot"
     },
     {
-      "ids": [56, 59],
-      "reason": "Chorus's own bus roles, sent in hot frames: heartbeat and node info (CBUS-2), bus time (CBUS-5); assigned when the traits exist"
+      "ids": [58, 59],
+      "reason": "Chorus's own bus roles, sent in hot frames: bus time (CBUS-5) and one more; assigned when the traits exist"
     },
     {
       "ids": [1024, 4095],
@@ -35,6 +35,8 @@
     { "id": 45, "trait": "ww_adc::AdcStream" },
     { "id": 48, "trait": "ww_pwm::Pwm" },
     { "id": 49, "trait": "ww_pwm::PwmChannel" },
+    { "id": 56, "trait": "ww_chorus_api::BusNode" },
+    { "id": 57, "trait": "ww_chorus_api::Allocator" },
     { "id": 64, "trait": "ww_memory::Memory8" },
     { "id": 65, "trait": "ww_memory::Memory32" },
     { "id": 72, "trait": "ww_onewire::OneWire" },
