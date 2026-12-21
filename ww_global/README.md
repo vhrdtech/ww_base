@@ -34,7 +34,7 @@ Ids are `UNib32` on the wire, so small numbers are shorter: `0..=7` take one nib
 | Ids       | For                                                                                               |
 |-----------|---------------------------------------------------------------------------------------------------|
 | 0-7       | `ww_log` (crate) and `ww_log::LogDefmt` only; 2-7 stay free until real use shows a trait is requested globally a lot |
-| 8-63      | the device contract and common IO: firmware and board info, identity, firmware update, clock, indication, GPIO, UART, I2C, SPI, CAN, ADC, PWM; a project's traits sent in hot bus frames; 56-59 reserved for Chorus's own bus roles (heartbeat and node info, bus time) |
+| 8-63      | the device contract and common IO: firmware and board info, identity, firmware update, clock, indication, GPIO, UART, I2C, SPI, CAN, ADC, PWM; a project's traits sent in hot bus frames; 56-59 Chorus's own bus roles (56-57 discovery, 58-59 reserved: bus time) |
 | 64-511    | all other reusable traits and a project's other API traits; 144-151 the device contract read rarely, where the payload outweighs the id (last reset, user info, counters, firmware inventory) |
 | 512-1023  | link and protocol crates; the framework's test fixtures                                           |
 | 1024-4095 | reserved for registered traits of other projects (SRV-102)                                        |
@@ -67,6 +67,8 @@ Each family takes a block with gaps left for related traits to come.
 |  45 | trait | `ww_adc::AdcStream` |
 |  48 | trait | `ww_pwm::Pwm` |
 |  49 | trait | `ww_pwm::PwmChannel` |
+|  56 | trait | `ww_chorus_api::BusNode` |
+|  57 | trait | `ww_chorus_api::Allocator` |
 |  64 | trait | `ww_memory::Memory8` |
 |  65 | trait | `ww_memory::Memory32` |
 |  72 | trait | `ww_onewire::OneWire` |

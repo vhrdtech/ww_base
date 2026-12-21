@@ -55,3 +55,5 @@
 152 trait ww_pixels::PixelStrip
 517 trait chorus_bus_api::Joint
 518 trait chorus_bus_api::Imu
+56 trait ww_chorus_api::BusNode
+57 trait ww_chorus_api::Allocator
