@@ -1,7 +1,7 @@
 // ww_global 0.2.0 traits and types, saved by `ww api save`.
 // Do not edit, bump the crate version and save a new snapshot instead.
-// shrink_wrap sha256: c641c7827f7c3f9ea573be5dc56e065df50b6cb31001ebd77497f3286da353ef
-(magic: 2837124336, ww_self_version: (major: 0, minor: 14, patch: 0), root: (docs: [
+// shrink_wrap sha256: 32c889e789375a165faab31fafcb2bea2866c2f8a13ccb36a01007c2d0db4178
+(magic: 2837124336, ww_self_version: (major: 0, minor: 17, patch: 0), root: (docs: [
     "Global id registry: small numbers for commonly used crates and traits, so that a request can name a trait in",
     "a few bits instead of its crate name and version (`PathKind::GlobalCompact`). Ids are assigned by hand in",
     "`wire_weaver_gid.json`, see the README for the ranges and rules.",
@@ -9,4 +9,4 @@
     (crate_id: "ww_global", version: (major: 0, minor: 2, patch: 0, pre: None, build: None)),
 ], root_omitted: None, wire: Some((line: 1, revision: 0)), ext_wire: Some([
     Some((line: 1, revision: 0)),
-]), settings: None, moved_types: None, detail: None, short_name: None)
+]), settings: None, moved_types: None, detail: None, short_name: None, bus: None)

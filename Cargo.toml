@@ -23,7 +23,7 @@ license = "MIT"
 [workspace.dependencies]
 # the wire format and the units, each in its own repository, taken by git: Cargo.lock pins the commit
 # (`cargo update -p shrink_wrap` moves it); to develop one alongside, a [patch] in an uncommitted .cargo/config.toml
-exact_units = { version = "0.1.0", git = "https://github.com/romixlab/exact_units", default-features = false }
+exact_units = { version = "0.2.0", git = "https://github.com/romixlab/exact_units", default-features = false }
 shrink_wrap = { version = "0.2.0", git = "https://github.com/romixlab/shrink_wrap", default-features = false }
 
 # the crates of this repository, each with its own version
