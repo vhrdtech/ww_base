@@ -35,7 +35,7 @@ Ids are `UNib32` on the wire, so small numbers are shorter: `0..=7` take one nib
 |-----------|---------------------------------------------------------------------------------------------------|
 | 0-7       | `ww_log` (crate) and `ww_log::LogDefmt` only; 2-7 stay free until real use shows a trait is requested globally a lot |
 | 8-63      | the device contract and common IO: firmware and board info, identity, firmware update, clock, indication, GPIO, UART, I2C, SPI, CAN, ADC, PWM; a project's traits sent in hot bus frames; 56-59 Chorus's own bus roles (56-57 discovery, 58-59 reserved: bus time) |
-| 64-511    | all other reusable traits and a project's other API traits; 144-151 the device contract read rarely, where the payload outweighs the id (last reset, user info, counters, firmware inventory) |
+| 64-511    | all other reusable traits and a project's other API traits; 144-151 the device contract read rarely, where the payload outweighs the id (last reset, user info, counters, firmware inventory, held levels) |
 | 512-1023  | link and protocol crates; the framework's test fixtures                                           |
 | 1024-4095 | reserved for registered traits of other projects (SRV-102)                                        |
 | 2^30      | `ww_log::LogText`: the first id of 11 nibbles. A text log spends far more on each record than on the id |
@@ -94,6 +94,7 @@ Each family takes a block with gaps left for related traits to come.
 | 145 | trait | `ww_user_info::UserInfo` |
 | 146 | trait | `ww_counters::Counters` |
 | 147 | trait | `ww_dfu::Inventory` |
+| 148 | trait | `ww_lifecycle::LifecycleInfo` |
 | 152 | trait | `ww_pixels::PixelStrip` |
 | 512 | crate | `wire_weaver_usb_link` |
 | 513 | crate | `ww_client_server` |

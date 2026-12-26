@@ -57,3 +57,4 @@
 518 trait chorus_bus_api::Imu
 56 trait ww_chorus_api::BusNode
 57 trait ww_chorus_api::Allocator
+148 trait ww_lifecycle::LifecycleInfo
