@@ -1,7 +1,7 @@
 // ww_version 0.2.0 traits and types, saved by `ww api save`.
 // Do not edit, bump the crate version and save a new snapshot instead.
-// shrink_wrap sha256: 4ee9ef128bd84ac855589ffb77af298ecf8d1e4237fb177f8d26c90df3c3a970
-(magic: 2837124336, ww_self_version: (major: 0, minor: 17, patch: 0), root: (docs: [], crate_idx: 0, trait_name: "ww_version", items: [], compact_id: None, meta: None), types: [
+// shrink_wrap sha256: 1a72794820e137ccead5a45d3aa02d8513c2f2238d88a4e11fdfda89ab451e96
+(magic: 2837124336, ww_self_version: (major: 0, minor: 18, patch: 0), root: (docs: [], crate_idx: 0, trait_name: "ww_version", items: [], compact_id: None, meta: None), types: [
     InLine(ty: Struct((size: UnsizedFinalStructure, crate_idx: 0, docs: [
         "Hash of the [ApiBundle] used to compare if client and server API\'s are identical.",
         "See also [ApiHashPair]",
