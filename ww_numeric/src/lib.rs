@@ -7,6 +7,7 @@ mod store;
 
 pub use integer::{Integer, Magnitude};
 use shrink_wrap::prelude::*;
+use shrink_wrap::wire_hash::{WireHash, named};
 pub use shrink_wrap::{INib32, UVlq32, UVlq64};
 pub use store::NumericValueStore;
 
@@ -439,6 +440,10 @@ from_number!(
 #[cfg_attr(feature = "serde", serde(transparent))]
 pub struct UBits(pub u8);
 
+impl<L> WireHash<L> for UBits {
+    const WIRE_HASH: Option<u64> = named("UBits");
+}
+
 impl SerializeShrinkWrap for UBits {
     const ELEMENT_SIZE: ElementSize = ElementSize::Sized { size_bits: 7 };
 
@@ -486,6 +491,10 @@ impl SerializeShrinkWrapOwned for UBits {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(transparent))]
 pub struct IBits(pub u8);
+
+impl<L> WireHash<L> for IBits {
+    const WIRE_HASH: Option<u64> = named("IBits");
+}
 
 impl SerializeShrinkWrap for IBits {
     const ELEMENT_SIZE: ElementSize = ElementSize::Sized { size_bits: 7 };

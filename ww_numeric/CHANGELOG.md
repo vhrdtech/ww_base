@@ -2,6 +2,7 @@
 
 ### 🚀 Features
 
+- `UBits` and `IBits` have a wire hash (STD-150).
 * `NumericBaseType::INib32` / `NumericValue::INib32` (SW-24), behind the `inib32` cargo feature (in `all`):
   [shrink_wrap::INib32], a signed variable length nibble varint, zigzag over `UNib32`. Appended after the other
   variants (a tag-only addition, DER-25, never renumbered); `name()`, `ty()`, `as_f32()`, `to_i128()`,

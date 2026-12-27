@@ -3,6 +3,7 @@
 
 use crate::{CommonError, Detail};
 use core::fmt;
+use shrink_wrap::wire_hash::{WireHash, named};
 use shrink_wrap::{
     BufReader, BufWriter, DeserializeShrinkWrap, ElementSize, Error, RawUnsized,
     SerializeShrinkWrap,
@@ -109,6 +110,11 @@ impl defmt::Format for RawDetail<'_> {
             RawDetail::Value(_) => defmt::write!(f, "typed detail"),
         }
     }
+}
+
+/// Bytes of a type known elsewhere, like `RawUnsized`.
+impl<L> WireHash<L> for RawDetail<'_> {
+    const WIRE_HASH: Option<u64> = named("RawDetail");
 }
 
 impl SerializeShrinkWrap for RawDetail<'_> {

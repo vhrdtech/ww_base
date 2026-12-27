@@ -12,6 +12,7 @@
 
 ### 🚀 Features
 
+- `RawDetail` has a wire hash (STD-150).
 - `CommonError<'i, D>` carries a device's typed detail; `RawDetail`, `as_raw()`, `typed::<D>()` (STD-138).
 - `to_raw()`, `as_borrowed_with()`, `Detail::as_text()` and `DetailOwned::as_text()` move between detail forms (STD-138).
 - `CommonError::DOCS` (variant names and doc lines in discriminant order) and `name()` on `CommonError` and `CommonErrorOwned` (STD-16): tools name a common error without the crate's definition.

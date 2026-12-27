@@ -15,6 +15,7 @@ Each crate keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file 
 
 ### 🚀 Features
 
+- ww_si, ww_numeric, ww_error: the types with hand-written encoders have a wire hash (STD-150).
 - ww_version: `GlobalTypeId` implements `Debug` (CBUS-1).
 - ww_global: 56-59 reserved for Chorus's own bus roles; Chorus test fixtures take 517-518 (CBUS-1).
 - ww_global: project API traits take hand-assigned ids, up to 63 for hot bus frames; 1024-4095 reserved (SRV-61).

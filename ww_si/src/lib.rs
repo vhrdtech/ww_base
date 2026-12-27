@@ -81,6 +81,7 @@ pub use exact_units::{Index, IndexFrom1, Seq};
 
 use core::marker::PhantomData;
 use shrink_wrap::prelude::*;
+use shrink_wrap::wire_hash::{WireHash, mix, named};
 pub use ww_numeric;
 use ww_numeric::NumericValue;
 
@@ -123,7 +124,8 @@ use ww_numeric::NumericValue;
     derive(Copy, Clone),
     final_structure,
     series(cells),
-    validate = Self::validate
+    validate = Self::validate,
+    custom_wire_hash
 )]
 // --8<-- [start:quantity_struct]
 pub struct Quantity<U: Unit, B: QuantityBounds = Unbounded> {
@@ -133,6 +135,23 @@ pub struct Quantity<U: Unit, B: QuantityBounds = Unbounded> {
     _bounds: PhantomData<B>,
 }
 // --8<-- [end:quantity_struct]
+
+/// The unit and the bounds are in the type only, so the derive can't see them.
+impl<U: Unit, B: QuantityBounds + WireHash<L>, L> WireHash<L> for Quantity<U, B> {
+    const WIRE_HASH: Option<u64> = mix(
+        mix(
+            mix(
+                named("Quantity"),
+                <exact_units::MagnitudeOf<U> as WireHash<L>>::WIRE_HASH,
+            ),
+            mix(
+                <Prefix as WireHash<L>>::WIRE_HASH,
+                <NumericValue as WireHash<L>>::WIRE_HASH,
+            ),
+        ),
+        B::WIRE_HASH,
+    );
+}
 
 /// Time in seconds with a prefix (s, ms, µs, ns), and a device timestamp, see below.
 ///
