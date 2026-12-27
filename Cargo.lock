@@ -199,8 +199,8 @@ dependencies = [
 
 [[package]]
 name = "exact_units"
-version = "0.2.0"
-source = "git+https://github.com/romixlab/exact_units#5ea4d711f1565762df8382b39dfdfd74ce9110e8"
+version = "0.3.0"
+source = "git+https://github.com/romixlab/exact_units#919b2043bbc19311be92c978ebe823987fd3cd44"
 dependencies = [
  "defmt",
  "serde",
@@ -471,7 +471,7 @@ dependencies = [
 [[package]]
 name = "shrink_wrap"
 version = "0.2.0"
-source = "git+https://github.com/romixlab/shrink_wrap#109d1c2778557a906cf5b355a2da7bc501ed02ee"
+source = "git+https://github.com/romixlab/shrink_wrap#8c9e7c31f875b88a1a2054a9c52a9a67cb760215"
 dependencies = [
  "defmt",
  "either",
@@ -483,7 +483,7 @@ dependencies = [
 [[package]]
 name = "shrink_wrap_derive"
 version = "0.2.0"
-source = "git+https://github.com/romixlab/shrink_wrap#109d1c2778557a906cf5b355a2da7bc501ed02ee"
+source = "git+https://github.com/romixlab/shrink_wrap#8c9e7c31f875b88a1a2054a9c52a9a67cb760215"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
