@@ -77,10 +77,13 @@ impl<'i, D> Detail<'i, D> {
         } else {
             DETAIL_TEXT_BYTES_MAX
         };
-        while !text.is_char_boundary(end) {
+        // `split_at_checked`: the panic of a string slice links `core::fmt` and its Unicode tables, 4.5 KB
+        loop {
+            if let Some((text, _)) = text.split_at_checked(end) {
+                return Detail::Text(MaxLen::new_unchecked(text));
+            }
             end -= 1;
         }
-        Detail::Text(MaxLen::new_unchecked(text.split_at(end).0))
     }
 
     /// The empty text, which a message leaves out.

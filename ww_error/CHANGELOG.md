@@ -26,5 +26,6 @@
 
 ### 🐛 Fixes
 
+- `Detail::text` cuts a text without `core::fmt` and its Unicode tables: 4.5 KB less flash (STD-138).
 - `WriteDetail` has no `Debug` supertrait, so a typed detail links no `Debug` code in firmware (STD-138).
 - The crate doc example builds: its error enum takes the `borrowed` directive.

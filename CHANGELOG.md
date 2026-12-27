@@ -28,6 +28,7 @@ Each crate keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file 
 
 ### 🐛 Fixes
 
+- ww_error: `Detail::text` links no `core::fmt`: 4.5 KB less flash in a firmware that cuts texts (STD-138).
 - ww_global: the README's id table lists the test fixture ids 514-516, checked by a test.
 - ww_error: `WriteDetail` has no `Debug` supertrait, so a typed detail links no `Debug` code in firmware (STD-138).
 - ww_si: `tree::quantity` writes 9000 centidegrees as `90 °`, as `Fixed` does, not `9000 c°` (STD-37).
