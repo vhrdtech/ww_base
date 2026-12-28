@@ -25,7 +25,7 @@ test-all: check
     # nextest does not run doctests
     cargo test --workspace --doc -q
     # a firmware's SeriesStore sizes, compare and conversions, with the number types up to 32 bits only
-    cargo nextest run -p ww_numeric --no-default-features --features u32,i32,f32 --test store --test integer
+    cargo nextest run -p ww_numeric --no-default-features --features u32,i32,f32 --test store --test integer --test wire_hash
     cargo nextest run -p ww_si --no-default-features --features time,electrical,u32,i32,f32 --test store --test narrow
     # ww_crc without std, at every table size (TR-31)
     cargo nextest run -p ww_crc --no-default-features

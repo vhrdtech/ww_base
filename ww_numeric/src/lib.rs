@@ -160,6 +160,8 @@ pub enum SubTypeKind<'i> {
     self_describing,
     // a store by hand: one payload array as wide as the widest variant, not one per variant
     series(no_store),
+    // the same in every build, below the enum
+    custom_wire_hash,
     ww_repr = unib32
 )]
 pub enum NumericValue {
@@ -211,6 +213,15 @@ pub enum NumericValue {
     #[since = "w2.0"]
     INib32(INib32),
     // TODO: the rest
+}
+
+// By hand, with every variant: the bytes don't depend on the features, and a build script has other ones than its
+// firmware (wire_weaver SRV-121). A new variant goes in here too.
+impl<L> WireHash<L> for NumericValue {
+    const WIRE_HASH: Option<u64> = named(
+        "NumericValue Nibble=0 U8=1 U16=2 U32=3 UNib32=4 U64=5 I32=6 F32=7 UN=8 IN=9 U128=10 I8=11 I16=12 I64=13 \
+         I128=14 F64=15 UVlq32=16 UVlq64=17 INib32=18",
+    );
 }
 
 impl NumericValue {
