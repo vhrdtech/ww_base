@@ -10,6 +10,7 @@
 
 ### 🚀 Features
 
+* `ww_panel::Panels` takes id 160: the panels that a device or a program describes (STD-153).
 * `ww_lifecycle::LifecycleInfo` takes id 148: what a device shows of held levels (STD-149).
 * `ww_chorus_api::BusNode` and `Allocator` take ids 56-57, Chorus's discovery roles; 58-59 stay reserved (CBUS-2).
 * Ids 56-59 reserved for Chorus's own bus roles; fixtures `chorus_bus_api::Joint` and `Imu` take 517-518 (CBUS-1).

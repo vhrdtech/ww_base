@@ -58,3 +58,4 @@
 56 trait ww_chorus_api::BusNode
 57 trait ww_chorus_api::Allocator
 148 trait ww_lifecycle::LifecycleInfo
+160 trait ww_panel::Panels

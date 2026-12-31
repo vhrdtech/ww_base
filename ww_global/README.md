@@ -96,6 +96,7 @@ Each family takes a block with gaps left for related traits to come.
 | 147 | trait | `ww_dfu::Inventory` |
 | 148 | trait | `ww_lifecycle::LifecycleInfo` |
 | 152 | trait | `ww_pixels::PixelStrip` |
+| 160 | trait | `ww_panel::Panels` |
 | 512 | crate | `wire_weaver_usb_link` |
 | 513 | crate | `ww_client_server` |
 | 514 | trait | `global_boot_api::Boot` (test fixture) |
