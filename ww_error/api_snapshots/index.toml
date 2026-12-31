@@ -4,6 +4,8 @@
 index_format = 1
 
 [files]
+"superseded/ww_error_0_1_0-type-CommonError-00ee8e23734c8082.leftout" = "fceeb7c72126eb8e7ba1c35ed95dc4034062b195a34dce6f44975cf61b0d5397"
+"superseded/ww_error_0_1_0-type-CommonError-00ee8e23734c8082.ww" = "00ee8e23734c8082add6769bcb739e8da594a279a503aba9bdebf8955d165130"
 "superseded/ww_error_0_1_0-type-CommonError-250bb7f8ee60cdb1.ww" = "250bb7f8ee60cdb1eac244d693946134928976afff3a24bb3386b48bae90caf6"
 "superseded/ww_error_0_1_0-type-CommonError-28718bf12bfb610e.ww" = "28718bf12bfb610e1853f01e89b7e54b2671f1d5bce24619a609b23c382d0b05"
 "superseded/ww_error_0_1_0-type-CommonError-308f45ed992b44c2.leftout" = "688576f63fe66020733e49e9a3f0f712b39ad70c0489a09a8e0f2109263ab2f2"
@@ -13,4 +15,4 @@ index_format = 1
 "superseded/ww_error_0_1_0-type-CommonError-ce4af6511352b0ae.ww" = "ce4af6511352b0ae2619e275143b0e0fd1c3f57e9455450350fdb4270b2e2482"
 "superseded/ww_error_0_1_0-type-CommonError-d3e04386314d6d05.leftout" = "59286736961df74ea3e4f6f7eef874f2f57d567a47ab0e6977da35ed077688d8"
 "superseded/ww_error_0_1_0-type-CommonError-d3e04386314d6d05.ww" = "d3e04386314d6d05f6e2f2f84e641499f14d3a81c11a335f08d4170c2a16da4e"
-"ww_error_0_1_0.ron" = "141a6331be37d12fa820e3c80012b0943a858b80dc8eaa8c8d4fb225611f6445"
+"ww_error_0_1_0.ron" = "8d3f5ac3440882d3c42d9ca2c9d58ec8a3dc24c732aef12019b191b56535ca17"

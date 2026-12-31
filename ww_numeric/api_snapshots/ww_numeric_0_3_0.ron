@@ -1,7 +1,7 @@
 // ww_numeric 0.3.0 traits and types, saved by `ww api save`.
 // Do not edit, bump the crate version and save a new snapshot instead.
-// shrink_wrap sha256: b8a67eae56b66b821afd157abf4f7a7b18616bd770593aab83b4e2424e7e3843
-(magic: 2837124336, ww_self_version: (major: 0, minor: 18, patch: 0), root: (docs: [], crate_idx: 0, trait_name: "ww_numeric", items: [], compact_id: None, meta: None), types: [
+// shrink_wrap sha256: 6462e3e07cb6f2a0d88f96e564ac6a9fe5a39a0907195027e82257f0841406d6
+(magic: 2837124336, ww_self_version: (major: 0, minor: 19, patch: 0), root: (docs: [], crate_idx: 0, trait_name: "ww_numeric", items: [], compact_id: None, meta: None), types: [
     InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
         "Number of bits in IB number. Serialized as 7-bits and shifted by -2 to represent I2-I128.",
         "Note that only I2-I64 is supported now, but it\'s not hard to add numbers up to I128.",

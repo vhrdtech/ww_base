@@ -199,8 +199,8 @@ fn units_and_dimensions() {
     // exact_units at c132f58 (UNIT-6, UNIT-19): 20 more units, the new counted markers and bit/s, B/s rates; at
     // 109f3cf (UNIT-6) 4 more: Month, Interface, Retry, Request; at 7b6cc3c (UNIT-13) 4 more: the fluence and fluence
     // rate units m⁻², cm⁻², m⁻²·s⁻¹, cm⁻²·s⁻¹; at b2f17a2 (UNIT-20) 1 more: StandardGravity; at f28c292 (UNIT-24)
-    // 2 more: Pixel and Dip
-    assert_eq!(ww_si::units::ALL.len(), 158 + customary + nuclear);
+    // 2 more: Pixel and Dip; at 0.3.2 (UNIT-26) 2 more: AmpereHour and WattHour
+    assert_eq!(ww_si::units::ALL.len(), 160 + customary + nuclear);
 }
 
 #[test]
