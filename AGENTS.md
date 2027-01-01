@@ -57,7 +57,7 @@ and update the matching item in the same change when finishing one (conventions 
 ```sh
 just test --changed   # the crates changed against main and their dependents; before a session's work is ready
 just test             # everything: nextest, doctests, firmware feature sets, just check
-just lint             # fmt, cargo sort -w -g, typos, clippy and rustdoc -D warnings, then just api-check
+just lint             # fmt, cargo sort -w -g, typos, cargo deny, clippy and rustdoc -D warnings, then just api-check
 just api-check        # `ww api check` of every API crate (ww from PATH, or WW=path); skipped with a note without ww
 just check            # ww_si feature sets, every crate without std on Cortex-M0
 just save-snapshots   # `ww api save` of every API crate; `--force` only for a version never published
